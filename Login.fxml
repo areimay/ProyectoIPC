@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<GridPane hgap="10.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" vgap="10.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Login.FXMLDocumentController">
+  <columnConstraints>
+    <ColumnConstraints hgrow="SOMETIMES" maxWidth="301.59999999999997" minWidth="0.0" prefWidth="301.59999999999997" />
+    <ColumnConstraints hgrow="SOMETIMES" maxWidth="418.00000000000006" minWidth="0.0" prefWidth="72.0" />
+      <ColumnConstraints hgrow="SOMETIMES" maxWidth="418.00000000000006" minWidth="10.0" prefWidth="159.40000000000003" />
+  </columnConstraints>
+  <rowConstraints>
+    <RowConstraints maxHeight="60.80000000000001" minHeight="10.0" prefHeight="60.80000000000001" vgrow="SOMETIMES" />
+    <RowConstraints maxHeight="60.60001220703124" minHeight="0.0" prefHeight="28.20001220703125" vgrow="SOMETIMES" />
+    <RowConstraints maxHeight="124.59998168945313" minHeight="0.0" prefHeight="30.79999389648438" vgrow="SOMETIMES" />
+      <RowConstraints maxHeight="165.80003967285154" minHeight="5.599996948242222" prefHeight="26.79999084472658" vgrow="SOMETIMES" />
+      <RowConstraints maxHeight="246.4000274658203" minHeight="10.0" prefHeight="35.799960327148426" vgrow="SOMETIMES" />
+      <RowConstraints maxHeight="210.2000030517578" minHeight="10.0" prefHeight="137.40003967285156" vgrow="SOMETIMES" />
+  </rowConstraints>
+   <children>
+      <Text fill="#00d0ff" strokeType="OUTSIDE" strokeWidth="0.0" text="LOGIN" textAlignment="RIGHT" wrappingWidth="299.97626852989197" GridPane.columnSpan="2">
+         <font>
+            <Font size="36.0" />
+         </font>
+      </Text>
+      <Label prefHeight="18.0" prefWidth="126.0" style="-fx-font-size: 15;" text="Nickname" GridPane.rowIndex="1" />
+      <Label style="-fx-font-size: 15;" text="Password" GridPane.rowIndex="3" />
+      <TextField fx:id="text_user" GridPane.rowIndex="2" />
+      <PasswordField GridPane.rowIndex="4" />
+      <HBox alignment="BOTTOM_RIGHT" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
+         <children>
+            <Text fill="#00d0ff" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 20;" text="Don't have an account? Create one here!" textAlignment="CENTER" wrappingWidth="229.59722900390625" />
+         </children></HBox>
+      <Text fill="#f71a0a" strokeType="OUTSIDE" strokeWidth="0.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+      <Text fill="#ff0303" strokeType="OUTSIDE" strokeWidth="0.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+      <Button mnemonicParsing="false" onAction="#pressedstart" prefHeight="26.0" prefWidth="72.0" style="-fx-background-color: #00d0ff;" text="REGISTER" textFill="#fcfcfc" GridPane.columnIndex="2" GridPane.rowIndex="4" />
+      <Text fill="RED" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 25;" text="ERROR;Incorrect credentials" wrappingWidth="422.5253448486328" GridPane.rowIndex="5" />
+   </children>
+   <padding>
+      <Insets bottom="10.0" left="25.0" right="25.0" top="25.0" />
+   </padding>
+</GridPane>
