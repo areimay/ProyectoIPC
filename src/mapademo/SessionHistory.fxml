@@ -14,7 +14,6 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Text?>
 
-
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="524.0" prefWidth="755.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <VBox layoutX="10.0" layoutY="10.0" prefHeight="510.0" prefWidth="200.0">
@@ -48,7 +47,7 @@
                </VBox.margin>
             </ToggleButton>
             <Region prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS" />
-            <Button mnemonicParsing="false" text="Log out">
+            <Button mnemonicParsing="false" style="-fx-background-color: #fa1717;" text="Log out" textFill="WHITE">
                <VBox.margin>
                   <Insets bottom="10.0" left="20.0" />
                </VBox.margin>

@@ -27,7 +27,7 @@
       <RowConstraints maxHeight="210.2000030517578" minHeight="10.0" prefHeight="137.40003967285156" vgrow="SOMETIMES" />
   </rowConstraints>
    <children>
-      <Text fill="#00d0ff" strokeType="OUTSIDE" strokeWidth="0.0" text="LOGIN" textAlignment="RIGHT" wrappingWidth="299.97626852989197" GridPane.columnSpan="2">
+      <Text fill="#4e95d9" strokeType="OUTSIDE" strokeWidth="0.0" text="LOGIN" textAlignment="RIGHT" wrappingWidth="299.97626852989197" GridPane.columnSpan="2">
          <font>
             <Font size="36.0" />
          </font>
@@ -38,11 +38,11 @@
       <PasswordField GridPane.rowIndex="4" />
       <HBox alignment="BOTTOM_RIGHT" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
          <children>
-            <Text fill="#00d0ff" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 20;" text="Don't have an account? Create one here!" textAlignment="CENTER" wrappingWidth="229.59722900390625" />
+            <Text fill="#4e95d9" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 20;" text="Don't have an account? Create one here!" textAlignment="CENTER" wrappingWidth="229.59722900390625" />
          </children></HBox>
       <Text fill="#f71a0a" strokeType="OUTSIDE" strokeWidth="0.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
       <Text fill="#ff0303" strokeType="OUTSIDE" strokeWidth="0.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-      <Button mnemonicParsing="false" onAction="#pressedstart" prefHeight="26.0" prefWidth="72.0" style="-fx-background-color: #00d0ff;" text="REGISTER" textFill="#fcfcfc" GridPane.columnIndex="2" GridPane.rowIndex="4" />
+      <Button mnemonicParsing="false" onAction="#pressedstart" prefHeight="26.0" prefWidth="72.0" style="-fx-background-color: #4e95d9;" text="REGISTER" textFill="#fcfcfc" GridPane.columnIndex="2" GridPane.rowIndex="4" />
       <Text fill="RED" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 25;" text="ERROR;Incorrect credentials" wrappingWidth="422.5253448486328" GridPane.rowIndex="5" />
    </children>
    <padding>
