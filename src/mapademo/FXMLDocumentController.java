@@ -237,6 +237,7 @@ public class FXMLDocumentController implements Initializable {
      */
     @FXML
     void listClicked(MouseEvent event) {
+        if (map_listview == null) return;
         // Obtenemos el POI seleccionado; si no hay ninguno, salimos
         Poi itemSelected = map_listview.getSelectionModel().getSelectedItem();
         if (itemSelected == null) return;
@@ -425,22 +426,24 @@ public class FXMLDocumentController implements Initializable {
                //  setCellFactory() define cómo se renderiza cada celda
         //  de forma independiente al modelo Poi.
         //  Aquí mostramos "CÓDIGO – Nombre" en cada fila.
-        map_listview.setCellFactory(listView -> new ListCell<Poi>() {
-            @Override
-            protected void updateItem(Poi poi, boolean empty) {
-                // Siempre llamar a super primero (requerido por JavaFX)
-                super.updateItem(poi, empty);
+        if (map_listview != null) {
+            map_listview.setCellFactory(listView -> new ListCell<Poi>() {
+                @Override
+                protected void updateItem(Poi poi, boolean empty) {
+                    // Siempre llamar a super primero (requerido por JavaFX)
+                    super.updateItem(poi, empty);
 
-                if (empty || poi == null) {
-                    // Celda vacía: limpiamos texto y gráfico
-                    setText(null);
-                    setGraphic(null);
-                } else {
-                    // Mostramos código y nombre separados por un guión largo
-                    setText(poi.getCode() + " – " + poi.getPosition());
+                    if (empty || poi == null) {
+                        // Celda vacía: limpiamos texto y gráfico
+                        setText(null);
+                        setGraphic(null);
+                    } else {
+                        // Mostramos código y nombre separados por un guión largo
+                        setText(poi.getCode() + " – " + poi.getPosition());
+                    }
                 }
-            }
-        });
+            });
+        }
 
         // ── Carga del mapa inicial ─────────────────────────────────────
         // El fichero se busca relativo al directorio de trabajo del proyecto.
@@ -555,7 +558,9 @@ public class FXMLDocumentController implements Initializable {
             poi.setPosition(new Point2D(x, y));
 
             // Añadimos el POI al ListView (la CellFactory mostrará nombre y código)
-            map_listview.getItems().add(poi);
+            if (map_listview != null) {
+                map_listview.getItems().add(poi);
+            }
 
             // FIX 1: usamos (x, y) tanto para el modelo como para el Text,
             // garantizando que la etiqueta aparezca exactamente donde se hizo clic.
@@ -592,7 +597,7 @@ public class FXMLDocumentController implements Initializable {
         if (imgFile != null) {
             System.out.println("Mapa seleccionado: " + imgFile.getCanonicalPath());
             buildMap(imgFile); // Reconstruimos la vista con la nueva imagen
-            map_listview.getItems().clear(); // Borramos los datos del mapa anterior
+            if (map_listview != null) map_listview.getItems().clear(); // Borramos los datos del mapa anterior
         }
     }
 

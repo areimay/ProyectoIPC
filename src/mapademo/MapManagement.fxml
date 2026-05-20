@@ -5,62 +5,16 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Slider?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.control.ToggleButton?>
-<?import javafx.scene.control.ToggleGroup?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
-<?import javafx.scene.text.TextFlow?>
 
 <AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mapademo.MapManagementController">
    <children>
-      <VBox layoutY="5.0" prefHeight="510.0" prefWidth="206.0" style="-fx-border-color: black; -fx-border-width: 3px;">
-         <children>
-            <HBox prefHeight="100.0" prefWidth="200.0">
-               <children>
-                  <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" />
-               </children>
-            </HBox>
-            <ToggleButton maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="View activity">
-               <toggleGroup>
-                  <ToggleGroup fx:id="groupMenu" />
-               </toggleGroup>
-               <VBox.margin>
-                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-               </VBox.margin>
-            </ToggleButton>
-            <ToggleButton maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Import GPX activity" toggleGroup="$groupMenu">
-               <VBox.margin>
-                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-               </VBox.margin>
-            </ToggleButton>
-            <ToggleButton maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Session history" toggleGroup="$groupMenu">
-               <VBox.margin>
-                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-               </VBox.margin>
-            </ToggleButton>
-            <ToggleButton maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Map management" toggleGroup="$groupMenu">
-               <VBox.margin>
-                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-               </VBox.margin>
-            </ToggleButton>
-            <Region prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS" />
-            <Button mnemonicParsing="false" style="-fx-background-color: #fa1717;" text="Log out" textFill="WHITE">
-               <VBox.margin>
-                  <Insets bottom="10.0" left="20.0" />
-               </VBox.margin>
-            </Button>
-         </children>
-      </VBox>
-      <TextFlow prefHeight="200.0" prefWidth="200.0" />
-      <GridPane layoutX="239.0" layoutY="11.0" prefHeight="510.0" prefWidth="526.0">
+      <GridPane layoutY="11.0" prefHeight="510.0" prefWidth="765.0">
          <columnConstraints>
             <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
          </columnConstraints>
