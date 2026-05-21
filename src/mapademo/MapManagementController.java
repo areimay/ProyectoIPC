@@ -1,26 +1,337 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
- */
 package mapademo;
 
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.scene.control.Separator;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.Priority;
+import javafx.geometry.HPos;
+import javafx.geometry.Insets;
+import javafx.stage.Stage;
+import javafx.scene.Node;
 
-/**
- * FXML Controller class
- *
- * @author luism
- */
 public class MapManagementController implements Initializable {
 
-    /**
-     * Initializes the controller class.
-     */
+    @FXML
+    private AnchorPane rootPane;
+    @FXML
+    private GridPane mainGrid;
+    @FXML
+    private GridPane row0Grid;
+    @FXML
+    private GridPane row1Grid;
+    @FXML
+    private GridPane row2Grid;
+    @FXML
+    private GridPane row3Grid;
+    @FXML
+    private GridPane row6Grid;
+    @FXML
+    private TextField textMapName;
+    @FXML
+    private TextField textMinLatSouth;
+    @FXML
+    private TextField textMinLatNorth;
+    @FXML
+    private TextField textMinLonWest;
+    @FXML
+    private TextField textMinLonEast;
+    @FXML
+    private Label labelLoaded;
+    @FXML
+    private Button buttonSaveMap;
+    @FXML
+    private Separator dividerLine;
+    @FXML
+    private Label labelSelectJPG;
+    @FXML
+    private Button buttonSelectFile;
+    @FXML
+    private Label labelErrorJPG;
+    @FXML
+    private Label labelMapName1;
+    @FXML
+    private Label labelMapName2;
+    @FXML
+    private Label labelMapName3;
+    @FXML
+    private Label labelBoundingBoxTitle;
+    @FXML
+    private Label labelErrorCoords1;
+    @FXML
+    private Label labelErrorCoords2;
+    @FXML
+    private Label labelMyMaps;
+    @FXML
+    private Label labelMinLatSouth;
+    @FXML
+    private Label labelMinLatNorth;
+    @FXML
+    private Label labelMinLonWest;
+    @FXML
+    private Label labelMinLonEast;
+
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
-    }    
-    
+        if (mainGrid.getScene() != null) {
+            setupWindowListeners(mainGrid.getScene());
+        } else {
+            mainGrid.sceneProperty().addListener((obsScene, oldScene, newScene) -> {
+                if (newScene != null) {
+                    setupWindowListeners(newScene);
+                }
+            });
+        }
+    }
+
+    private void setupWindowListeners(javafx.scene.Scene scene) {
+        if (scene.getWindow() != null) {
+            registerStageListeners((Stage) scene.getWindow());
+        } else {
+            scene.windowProperty().addListener((obsWindow, oldWindow, newWindow) -> {
+                if (newWindow != null) {
+                    registerStageListeners((Stage) newWindow);
+                }
+            });
+        }
+    }
+
+    private void registerStageListeners(Stage stage) {
+        stage.maximizedProperty().addListener((obsMax, oldMax, newMax) -> {
+            updateLayout(newMax || stage.isFullScreen() || stage.getWidth() > 1000.0);
+        });
+        stage.fullScreenProperty().addListener((obsFS, oldFS, newFS) -> {
+            updateLayout(newFS || stage.isMaximized() || stage.getWidth() > 1000.0);
+        });
+        stage.widthProperty().addListener((obsWidth, oldWidth, newWidth) -> {
+            updateLayout(stage.isMaximized() || stage.isFullScreen() || newWidth.doubleValue() > 1000.0);
+        });
+        updateLayout(stage.isMaximized() || stage.isFullScreen() || stage.getWidth() > 1000.0);
+    }
+
+    private void updateLayout(boolean fullscreen) {
+        if (fullscreen) {
+            rootPane.setMaxWidth(Double.MAX_VALUE);
+            rootPane.setMaxHeight(Double.MAX_VALUE);
+
+            ColumnConstraints col0 = new ColumnConstraints();
+            col0.setHgrow(Priority.NEVER);
+            col0.setPrefWidth(150.0);
+            col0.setMaxWidth(150.0);
+
+            ColumnConstraints col1 = new ColumnConstraints();
+            col1.setHgrow(Priority.NEVER);
+            col1.setPrefWidth(300.0);
+            col1.setMaxWidth(300.0);
+
+            ColumnConstraints col2 = new ColumnConstraints();
+            col2.setHgrow(Priority.ALWAYS);
+            col2.setMaxWidth(Double.MAX_VALUE);
+
+            ColumnConstraints col3 = new ColumnConstraints();
+            col3.setHgrow(Priority.NEVER);
+            col3.setPrefWidth(280.0);
+            col3.setMaxWidth(280.0);
+
+            ColumnConstraints col4 = new ColumnConstraints();
+            col4.setHgrow(Priority.NEVER);
+            col4.setPrefWidth(200.0);
+            col4.setMaxWidth(200.0);
+
+            ColumnConstraints col5 = new ColumnConstraints();
+            col5.setHgrow(Priority.NEVER);
+            col5.setPrefWidth(250.0);
+            col5.setMaxWidth(250.0);
+
+            row0Grid.getColumnConstraints().setAll(col0, col1, col2, col3, col4, col5);
+            row1Grid.getColumnConstraints().setAll(col0, col1, col2, col3, col4, col5);
+            row2Grid.getColumnConstraints().setAll(col0, col1, col2, col3, col4, col5);
+            row3Grid.getColumnConstraints().setAll(col0, col1, col2, col3, col4, col5);
+
+            GridPane.setColumnIndex(labelSelectJPG, 1);
+            GridPane.setColumnIndex(buttonSelectFile, 4);
+            GridPane.setColumnIndex(labelErrorJPG, 4);
+            GridPane.setHalignment(buttonSelectFile, HPos.RIGHT);
+            GridPane.setHalignment(labelErrorJPG, HPos.RIGHT);
+
+            GridPane.setColumnIndex(labelMapName1, 1);
+            GridPane.setColumnIndex(labelMapName2, 1);
+            GridPane.setColumnIndex(labelMapName3, 1);
+            GridPane.setColumnIndex(textMapName, 3);
+            GridPane.setColumnSpan(textMapName, 2);
+            textMapName.setPrefWidth(480.0);
+
+            GridPane.setColumnIndex(labelBoundingBoxTitle, 1);
+            GridPane.setColumnIndex(labelErrorCoords1, 1);
+            GridPane.setColumnIndex(labelErrorCoords2, 1);
+
+            GridPane.setColumnIndex(labelMinLatSouth, 3);
+            GridPane.setColumnIndex(labelMinLatNorth, 3);
+            GridPane.setColumnIndex(labelMinLonWest, 3);
+            GridPane.setColumnIndex(labelMinLonEast, 3);
+
+            GridPane.setHalignment(labelMinLatSouth, HPos.RIGHT);
+            GridPane.setHalignment(labelMinLatNorth, HPos.RIGHT);
+            GridPane.setHalignment(labelMinLonWest, HPos.RIGHT);
+            GridPane.setHalignment(labelMinLonEast, HPos.RIGHT);
+
+            GridPane.setMargin(labelMinLatSouth, new Insets(0, 10.0, 0, 0));
+            GridPane.setMargin(labelMinLatNorth, new Insets(0, 10.0, 0, 0));
+            GridPane.setMargin(labelMinLonWest, new Insets(0, 10.0, 0, 0));
+            GridPane.setMargin(labelMinLonEast, new Insets(0, 10.0, 0, 0));
+
+            GridPane.setColumnIndex(textMinLatSouth, 4);
+            GridPane.setColumnIndex(textMinLatNorth, 4);
+            GridPane.setColumnIndex(textMinLonWest, 4);
+            GridPane.setColumnIndex(textMinLonEast, 4);
+
+            textMinLatSouth.setPrefWidth(200.0);
+            textMinLatNorth.setPrefWidth(200.0);
+            textMinLonWest.setPrefWidth(200.0);
+            textMinLonEast.setPrefWidth(200.0);
+
+            GridPane.setColumnIndex(labelLoaded, 3);
+            GridPane.setColumnIndex(buttonSaveMap, 4);
+            GridPane.setHalignment(labelLoaded, HPos.RIGHT);
+            GridPane.setHalignment(buttonSaveMap, HPos.RIGHT);
+            GridPane.setMargin(labelLoaded, new Insets(0, 10.0, 0, 0));
+
+            GridPane.setMargin(labelMyMaps, new Insets(0, 0, 0, 150.0));
+
+            row6Grid.setMaxWidth(730.0);
+            GridPane.setHalignment(row6Grid, HPos.RIGHT);
+            GridPane.setMargin(row6Grid, new Insets(0, 250.0, 0, 0));
+
+            ColumnConstraints col6_0 = new ColumnConstraints();
+            col6_0.setHgrow(Priority.NEVER);
+            col6_0.setPrefWidth(572.5);
+            col6_0.setMaxWidth(572.5);
+
+            ColumnConstraints col6_1 = new ColumnConstraints();
+            col6_1.setHgrow(Priority.NEVER);
+            col6_1.setPrefWidth(73.5);
+            col6_1.setMaxWidth(73.5);
+
+            ColumnConstraints col6_2 = new ColumnConstraints();
+            col6_2.setHgrow(Priority.NEVER);
+            col6_2.setPrefWidth(84.0);
+            col6_2.setMaxWidth(84.0);
+
+            row6Grid.getColumnConstraints().setAll(col6_0, col6_1, col6_2);
+        } else {
+            rootPane.setMaxWidth(600.0);
+            rootPane.setMaxHeight(400.0);
+
+            ColumnConstraints col0 = new ColumnConstraints();
+            col0.setHgrow(Priority.NEVER);
+            col0.setPrefWidth(0.0);
+            col0.setMaxWidth(0.0);
+
+            ColumnConstraints col1 = new ColumnConstraints();
+            col1.setHgrow(Priority.NEVER);
+            col1.setPrefWidth(230.0);
+            col1.setMaxWidth(230.0);
+
+            ColumnConstraints col2 = new ColumnConstraints();
+            col2.setHgrow(Priority.ALWAYS);
+            col2.setMaxWidth(Double.MAX_VALUE);
+
+            ColumnConstraints col3 = new ColumnConstraints();
+            col3.setHgrow(Priority.NEVER);
+            col3.setPrefWidth(220.0);
+            col3.setMaxWidth(220.0);
+
+            ColumnConstraints col4 = new ColumnConstraints();
+            col4.setHgrow(Priority.NEVER);
+            col4.setPrefWidth(100.0);
+            col4.setMaxWidth(100.0);
+
+            ColumnConstraints col5 = new ColumnConstraints();
+            col5.setHgrow(Priority.NEVER);
+            col5.setPrefWidth(0.0);
+            col5.setMaxWidth(0.0);
+
+            row0Grid.getColumnConstraints().setAll(col0, col1, col2, col3, col4, col5);
+            row1Grid.getColumnConstraints().setAll(col0, col1, col2, col3, col4, col5);
+            row2Grid.getColumnConstraints().setAll(col0, col1, col2, col3, col4, col5);
+            row3Grid.getColumnConstraints().setAll(col0, col1, col2, col3, col4, col5);
+
+            GridPane.setColumnIndex(labelSelectJPG, 1);
+            GridPane.setColumnIndex(buttonSelectFile, 4);
+            GridPane.setColumnIndex(labelErrorJPG, 4);
+            GridPane.setHalignment(buttonSelectFile, HPos.RIGHT);
+            GridPane.setHalignment(labelErrorJPG, HPos.RIGHT);
+
+            GridPane.setColumnIndex(labelMapName1, 1);
+            GridPane.setColumnIndex(labelMapName2, 1);
+            GridPane.setColumnIndex(labelMapName3, 1);
+            GridPane.setColumnIndex(textMapName, 3);
+            GridPane.setColumnSpan(textMapName, 2);
+            textMapName.setPrefWidth(320.0);
+
+            GridPane.setColumnIndex(labelBoundingBoxTitle, 1);
+            GridPane.setColumnIndex(labelErrorCoords1, 1);
+            GridPane.setColumnIndex(labelErrorCoords2, 1);
+
+            GridPane.setColumnIndex(labelMinLatSouth, 3);
+            GridPane.setColumnIndex(labelMinLatNorth, 3);
+            GridPane.setColumnIndex(labelMinLonWest, 3);
+            GridPane.setColumnIndex(labelMinLonEast, 3);
+
+            GridPane.setHalignment(labelMinLatSouth, HPos.RIGHT);
+            GridPane.setHalignment(labelMinLatNorth, HPos.RIGHT);
+            GridPane.setHalignment(labelMinLonWest, HPos.RIGHT);
+            GridPane.setHalignment(labelMinLonEast, HPos.RIGHT);
+
+            GridPane.setMargin(labelMinLatSouth, new Insets(0, 10.0, 0, 0));
+            GridPane.setMargin(labelMinLatNorth, new Insets(0, 10.0, 0, 0));
+            GridPane.setMargin(labelMinLonWest, new Insets(0, 10.0, 0, 0));
+            GridPane.setMargin(labelMinLonEast, new Insets(0, 10.0, 0, 0));
+
+            GridPane.setColumnIndex(textMinLatSouth, 4);
+            GridPane.setColumnIndex(textMinLatNorth, 4);
+            GridPane.setColumnIndex(textMinLonWest, 4);
+            GridPane.setColumnIndex(textMinLonEast, 4);
+
+            textMinLatSouth.setPrefWidth(100.0);
+            textMinLatNorth.setPrefWidth(100.0);
+            textMinLonWest.setPrefWidth(100.0);
+            textMinLonEast.setPrefWidth(100.0);
+
+            GridPane.setColumnIndex(labelLoaded, 3);
+            GridPane.setColumnIndex(buttonSaveMap, 4);
+            GridPane.setHalignment(labelLoaded, HPos.RIGHT);
+            GridPane.setHalignment(buttonSaveMap, HPos.RIGHT);
+            GridPane.setMargin(labelLoaded, new Insets(0, 10.0, 0, 0));
+
+            GridPane.setMargin(labelMyMaps, Insets.EMPTY);
+
+            row6Grid.setMaxWidth(Double.MAX_VALUE);
+            GridPane.setHalignment(row6Grid, HPos.RIGHT);
+            GridPane.setMargin(row6Grid, Insets.EMPTY);
+
+            ColumnConstraints col6_0 = new ColumnConstraints();
+            col6_0.setHgrow(Priority.ALWAYS);
+            col6_0.setMaxWidth(Double.MAX_VALUE);
+
+            ColumnConstraints col6_1 = new ColumnConstraints();
+            col6_1.setHgrow(Priority.NEVER);
+            col6_1.setPrefWidth(70.0);
+            col6_1.setMaxWidth(70.0);
+
+            ColumnConstraints col6_2 = new ColumnConstraints();
+            col6_2.setHgrow(Priority.NEVER);
+            col6_2.setPrefWidth(50.0);
+            col6_2.setMaxWidth(50.0);
+
+            row6Grid.getColumnConstraints().setAll(col6_0, col6_1, col6_2);
+        }
+    }
 }
