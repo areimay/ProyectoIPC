@@ -17,7 +17,7 @@ public class MainContainerController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        loadView("Login.fxml");
+        loadView("InitialPage.fxml");
     }
 
     @FXML
