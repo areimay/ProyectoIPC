@@ -23,6 +23,10 @@ import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.Priority;
 import javafx.geometry.VPos;
 import javafx.stage.Stage;
+import javafx.scene.control.Alert.AlertType;
+import javafx.beans.property.BooleanProperty;
+import javafx.beans.property.SimpleBooleanProperty;
+import javafx.beans.value.ChangeListener;
 
 public class LoginController implements Initializable {
     @FXML
@@ -45,6 +49,10 @@ public class LoginController implements Initializable {
     private VBox errorVBox;
     @FXML
     private Button loginButton;
+    @FXML
+    private BooleanProperty validPassword;
+    @FXML
+    private ChangeListener<String> listenerPassword;
     
     private void handleButtonAction(ActionEvent event) {
         labelMessage.setText("Hello, this is your first JavaFX project - IPC");
@@ -68,8 +76,62 @@ public class LoginController implements Initializable {
                 });
             }
         });
-    }    
+        validPassword = new SimpleBooleanProperty(false);
 
+        text_password.focusedProperty().addListener((observable, oldValue, newValue) -> {
+
+        // Cuando el usuario SALE del campo
+            if (!newValue) {
+
+                checkPassword();
+
+                 // Si es incorrecta, seguimos validando mientras escribe
+                if (!validPassword.get()) {
+
+                    if (listenerPassword == null) {
+
+                        listenerPassword = (a, b, c) -> checkPassword();
+
+                        text_password.textProperty().addListener(listenerPassword);
+                    }
+                }
+            }
+        });
+    }    
+    private void checkPassword() {
+
+        String password = text_password.getText();
+
+        // Mínimo 8 caracteres, al menos 1 letra y 1 número
+        boolean isValid = password.matches("^(?=.*[0-9])(?=.*[a-zA-Z]).{8,15}$");
+
+        validPassword.set(isValid);
+
+        showError(
+            isValid,
+            text_password,
+            "La contraseña debe tener entre 8 y 15 caracteres, letras y números"
+        );
+    }
+    private void showError(boolean isValid, TextField field, String message) {
+
+        errorText.setVisible(!isValid);
+
+        if (isValid) {
+
+            errorText.setText("");
+            field.setStyle("");
+
+        } else {
+
+            errorText.setText(message);
+
+            field.setStyle(
+            "-fx-background-color: #FCE5E0;" +
+            "-fx-border-color: red;"
+            );
+        }
+    }
     private void updateLayout(boolean fullscreen) {
         if (fullscreen) {
             loginGrid.setMaxWidth(Double.MAX_VALUE);
@@ -179,42 +241,93 @@ public class LoginController implements Initializable {
 
     @FXML
     private void pressedlogin(ActionEvent event) {
+
         String user = text_user.getText();
         String pass = text_password.getText();
-        
+
+        // Limpiar errores anteriores
+        errorText.setVisible(false);
+        errorText.setText("");
+
+        // Campos vacíos
         if (user.isEmpty() || pass.isEmpty()) {
+
+            errorText.setVisible(true);
             errorText.setText("ERROR: Introduce usuario y contraseña");
-        } else {
-            try {
-                boolean ok = upv.ipc.sportlib.SportActivityApp.getInstance().login(user, pass);
-                
-                // BACKDOOR PARA TESTING: Si falla el login (porque no han puesto el archivo sportactivity.db 
-                // nuevo del profesor) o si usan "a" "a" para ir rápido, creamos un usuario válido y le hacemos login.
-                if (!ok && (user.equals("a") || user.equals("juan_23"))) {
-                    String testUser = "tester_123";
-                    String testPass = "Tester_123!";
-                    try {
-                        // Intentamos registrar al usuario de prueba (por si no existe)
-                        upv.ipc.sportlib.SportActivityApp.getInstance().registerUser(
-                            testUser, "tester@upv.es", testPass, java.time.LocalDate.of(2000, 1, 1), (String) null);
-                    } catch (Exception ex) {
-                        // Si ya existe, ignoramos el error
-                    }
-                    // Forzamos el login con el usuario de prueba
-                    ok = upv.ipc.sportlib.SportActivityApp.getInstance().login(testUser, testPass);
+
+            return;
+        }
+
+        // Validación de contraseña
+        if (!validPassword.get()) {
+
+            errorText.setVisible(true);
+            errorText.setText(
+                "ERROR: La contraseña debe tener entre 8 y 15 caracteres, letras y números"
+            );
+
+            return;
+        }
+
+        try {
+
+            boolean ok = upv.ipc.sportlib.SportActivityApp
+                    .getInstance()
+                    .login(user, pass);
+
+            // BACKDOOR PARA TESTING
+            if (!ok && (user.equals("a") || user.equals("juan_23"))) {
+
+                String testUser = "tester_123";
+                String testPass = "Tester_123!";
+
+                try {
+
+                    upv.ipc.sportlib.SportActivityApp
+                            .getInstance()
+                            .registerUser(
+                                    testUser,
+                                    "tester@upv.es",
+                                    testPass,
+                                    java.time.LocalDate.of(2000, 1, 1),
+                                    (String) null
+                            );
+
+                } catch (Exception ex) {
+                    // Si ya existe, ignoramos error
                 }
 
-                if (ok) {
-                    errorText.setText("");
-                    MainContainerController.getInstance().setButtonsDisabled(false);
-                    MainContainerController.getInstance().loadViewCurrentActivity();
-                } else {
-                    errorText.setText("ERROR: Credenciales incorrectas");
-                }
-            } catch (Exception e) {
-                e.printStackTrace();
-                errorText.setText("ERROR: Fallo al conectar con la base de datos");
+                ok = upv.ipc.sportlib.SportActivityApp
+                     .getInstance()
+                     .login(testUser, testPass);
             }
+
+            if (ok) {
+
+                errorText.setVisible(false);
+                errorText.setText("");
+
+                MainContainerController
+                        .getInstance()
+                        .setButtonsDisabled(false);
+
+                MainContainerController
+                        .getInstance()
+                        .loadViewCurrentActivity();
+
+            } else {
+
+                errorText.setVisible(true);
+                errorText.setText("ERROR: Credenciales incorrectas");
+            }
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+            errorText.setVisible(true);
+            errorText.setText("ERROR: Fallo al conectar con la base de datos");
         }
     }
+    
 }
