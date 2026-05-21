@@ -10,6 +10,8 @@ import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.control.Button;
+import javafx.scene.image.ImageView;
+import javafx.scene.image.Image;
 
 public class MainContainerController implements Initializable {
 
@@ -19,6 +21,8 @@ public class MainContainerController implements Initializable {
     private StackPane centerPane;
     @FXML
     private Button btnProfile;
+    @FXML
+    private ImageView imgProfile;
     @FXML
     private Button btnSession;
     @FXML
