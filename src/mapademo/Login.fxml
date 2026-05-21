@@ -36,7 +36,7 @@
       <Label prefHeight="18.0" prefWidth="126.0" style="-fx-font-size: 15;" text="Nickname" GridPane.rowIndex="1" />
       <Label style="-fx-font-size: 15;" text="Password" GridPane.rowIndex="3" />
       <TextField fx:id="text_user" GridPane.rowIndex="2" />
-      <PasswordField GridPane.rowIndex="4" />
+      <PasswordField fx:id="text_password" GridPane.rowIndex="4" />
       <HBox fx:id="registerHBox" alignment="BOTTOM_RIGHT" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
          <children>
             <Text fill="#4e95d9" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 20;" text="Don't have an account? Create one here!" textAlignment="CENTER" wrappingWidth="229.59722900390625" />

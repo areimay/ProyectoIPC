@@ -82,14 +82,18 @@ public class MainContainerController implements Initializable {
         loadView("ImportGPXActivity.fxml");
     }
 
-    private boolean hasCurrentActivity = false;
+    private upv.ipc.sportlib.Activity currentActivity = null;
 
-    public void setHasCurrentActivity(boolean hasCurrentActivity) {
-        this.hasCurrentActivity = hasCurrentActivity;
+    public void setCurrentActivity(upv.ipc.sportlib.Activity currentActivity) {
+        this.currentActivity = currentActivity;
+    }
+
+    public upv.ipc.sportlib.Activity getCurrentActivity() {
+        return this.currentActivity;
     }
 
     public void loadViewCurrentActivity() {
-        if (hasCurrentActivity) {
+        if (currentActivity != null) {
             loadView("FXMLDocument.fxml");
         } else {
             loadView("ViewCurrentActivity.fxml");

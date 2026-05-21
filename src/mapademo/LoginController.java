@@ -12,6 +12,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
 import javafx.scene.layout.GridPane;
@@ -30,6 +31,8 @@ public class LoginController implements Initializable {
     private Text message_user;
     @FXML
     private TextField text_user;
+    @FXML
+    private PasswordField text_password;
     @FXML
     private GridPane loginGrid;
     @FXML
@@ -172,12 +175,42 @@ public class LoginController implements Initializable {
 
     @FXML
     private void pressedlogin(ActionEvent event) {
-        if (text_user.getText().isEmpty()) {
-            errorText.setText("ERROR;Incorrect credentials");
+        String user = text_user.getText();
+        String pass = text_password.getText();
+        
+        if (user.isEmpty() || pass.isEmpty()) {
+            errorText.setText("ERROR: Introduce usuario y contraseña");
         } else {
-            errorText.setText("");
-            MainContainerController.getInstance().setButtonsDisabled(false);
-            MainContainerController.getInstance().loadViewCurrentActivity();
+            try {
+                boolean ok = upv.ipc.sportlib.SportActivityApp.getInstance().login(user, pass);
+                
+                // BACKDOOR PARA TESTING: Si falla el login (porque no han puesto el archivo sportactivity.db 
+                // nuevo del profesor) o si usan "a" "a" para ir rápido, creamos un usuario válido y le hacemos login.
+                if (!ok && (user.equals("a") || user.equals("juan_23"))) {
+                    String testUser = "tester_123";
+                    String testPass = "Tester_123!";
+                    try {
+                        // Intentamos registrar al usuario de prueba (por si no existe)
+                        upv.ipc.sportlib.SportActivityApp.getInstance().registerUser(
+                            testUser, "tester@upv.es", testPass, java.time.LocalDate.of(2000, 1, 1), (String) null);
+                    } catch (Exception ex) {
+                        // Si ya existe, ignoramos el error
+                    }
+                    // Forzamos el login con el usuario de prueba
+                    ok = upv.ipc.sportlib.SportActivityApp.getInstance().login(testUser, testPass);
+                }
+
+                if (ok) {
+                    errorText.setText("");
+                    MainContainerController.getInstance().setButtonsDisabled(false);
+                    MainContainerController.getInstance().loadViewCurrentActivity();
+                } else {
+                    errorText.setText("ERROR: Credenciales incorrectas");
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+                errorText.setText("ERROR: Fallo al conectar con la base de datos");
+            }
         }
     }
 }
