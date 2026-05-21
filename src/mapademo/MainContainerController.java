@@ -9,14 +9,51 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.layout.StackPane;
+import javafx.scene.control.Button;
 
 public class MainContainerController implements Initializable {
 
+    private static MainContainerController instance;
+
     @FXML
     private StackPane centerPane;
+    @FXML
+    private Button btnProfile;
+    @FXML
+    private Button btnSession;
+    @FXML
+    private Button btnActivity;
+    @FXML
+    private Button btnMap;
+    @FXML
+    private Button btnImport;
+    @FXML
+    private Button btnCurrent;
+    @FXML
+    private Button btnLogout;
+
+    public static MainContainerController getInstance() {
+        return instance;
+    }
+
+    public void setView(String fxml) {
+        loadView(fxml);
+    }
+
+    public void setButtonsDisabled(boolean disabled) {
+        btnProfile.setDisable(disabled);
+        btnSession.setDisable(disabled);
+        btnActivity.setDisable(disabled);
+        btnMap.setDisable(disabled);
+        btnImport.setDisable(disabled);
+        btnCurrent.setDisable(disabled);
+        btnLogout.setDisable(disabled);
+    }
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        instance = this;
+        setButtonsDisabled(true);
         loadView("InitialPage.fxml");
     }
 
@@ -52,6 +89,7 @@ public class MainContainerController implements Initializable {
 
     @FXML
     private void logout(ActionEvent event) {
+        setButtonsDisabled(true);
         loadView("Login.fxml");
     }
 

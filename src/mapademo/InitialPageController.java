@@ -7,20 +7,22 @@ package mapademo;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.fxml.Initializable;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 
-/**
- * FXML Controller class
- *
- * @author luism
- */
 public class InitialPageController implements Initializable {
 
-    /**
-     * Initializes the controller class.
-     */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
-    }    
-    
+    }
+
+    @FXML
+    private void onLoginClicked(ActionEvent event) {
+        MainContainerController.getInstance().setView("Login.fxml");
+    }
+
+    @FXML
+    private void onRegisterClicked(ActionEvent event) {
+        MainContainerController.getInstance().setView("Register.fxml");
+    }
 }

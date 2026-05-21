@@ -162,8 +162,8 @@
           <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-            <Button mnemonicParsing="false" onAction="#pressedstart" prefHeight="26.0" prefWidth="116.0" style="-fx-background-color: #4e95d9; -fx-font-size: 12;" text="REGISTER" textFill="#fcfcfc" GridPane.columnIndex="1" />
-            <Button mnemonicParsing="false" onAction="#pressedstart" prefHeight="28.0" prefWidth="259.0" style="-fx-background-color: #0aee30; -fx-font-size: 12;" text="Already have an account? LOG IN" textFill="#fcfcfc" GridPane.columnIndex="2" />
+            <Button mnemonicParsing="false" onAction="#onRegisterClicked" prefHeight="26.0" prefWidth="116.0" style="-fx-background-color: #4e95d9; -fx-font-size: 12;" text="REGISTER" textFill="#fcfcfc" GridPane.columnIndex="1" />
+            <Button mnemonicParsing="false" onAction="#onLoginClicked" prefHeight="28.0" prefWidth="259.0" style="-fx-background-color: #0aee30; -fx-font-size: 12;" text="Already have an account? LOG IN" textFill="#fcfcfc" GridPane.columnIndex="2" />
          </children>
       </GridPane>
    </children>

@@ -167,9 +167,7 @@ public class LoginController implements Initializable {
 
     @FXML
     private void pressedstart(ActionEvent event) {
-        if (message_user != null) {
-            message_user.setText("Welcome "+text_user.getText());
-        }
+        MainContainerController.getInstance().setView("Register.fxml");
     }
 
     @FXML
@@ -178,6 +176,8 @@ public class LoginController implements Initializable {
             errorText.setText("ERROR;Incorrect credentials");
         } else {
             errorText.setText("");
+            MainContainerController.getInstance().setButtonsDisabled(false);
+            MainContainerController.getInstance().setView("FXMLDocument.fxml");
         }
     }
 }
