@@ -8,12 +8,12 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 
-<BorderPane prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mapademo.MainContainerController">
+<BorderPane prefHeight="600.0" prefWidth="900.0" stylesheets="@../resources/estilos.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mapademo.MainContainerController">
     <left>
         <VBox prefHeight="600.0" prefWidth="200.0" style="-fx-border-color: black; -fx-border-width: 0 4 0 0;" BorderPane.alignment="CENTER">
             <children>
-                <Button fx:id="btnProfile" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#loadProfile" style="-fx-background-color: transparent; -fx-font-size: 16; -fx-alignment: center-left; -fx-padding: 0;" text="Profile">
-                    <VBox.margin><Insets bottom="10.0" left="10.0" top="10.0" /></VBox.margin>
+                <Button fx:id="btnProfile" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#loadProfile" styleClass="menu-button" text="Profile" graphicTextGap="15">
+                    <VBox.margin><Insets bottom="10.0" left="0.0" top="10.0" /></VBox.margin>
                     <graphic>
                         <ImageView fx:id="imgProfile" fitHeight="80.0" fitWidth="80.0" pickOnBounds="true" preserveRatio="true">
                             <image>
@@ -22,24 +22,24 @@
                         </ImageView>
                     </graphic>
                 </Button>
-                <Button fx:id="btnSession" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#loadSessionHistory" style="-fx-background-color: transparent; -fx-font-size: 16; -fx-alignment: center-left;" text="Session history">
-                    <VBox.margin><Insets bottom="10.0" left="10.0" top="10.0" /></VBox.margin>
+                <Button fx:id="btnSession" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#loadSessionHistory" styleClass="menu-button" text="Session history">
+                    <VBox.margin><Insets bottom="10.0" left="0.0" top="10.0" /></VBox.margin>
                 </Button>
-                <Button fx:id="btnActivity" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#loadActivityHistory" style="-fx-background-color: transparent; -fx-font-size: 16; -fx-alignment: center-left;" text="Activity history">
-                    <VBox.margin><Insets bottom="10.0" left="10.0" top="10.0" /></VBox.margin>
+                <Button fx:id="btnActivity" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#loadActivityHistory" styleClass="menu-button" text="Activity history">
+                    <VBox.margin><Insets bottom="10.0" left="0.0" top="10.0" /></VBox.margin>
                 </Button>
-                <Button fx:id="btnMap" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#loadMapManagement" style="-fx-background-color: transparent; -fx-font-size: 16; -fx-alignment: center-left;" text="Map management">
-                    <VBox.margin><Insets bottom="10.0" left="10.0" top="10.0" /></VBox.margin>
+                <Button fx:id="btnMap" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#loadMapManagement" styleClass="menu-button" text="Map management">
+                    <VBox.margin><Insets bottom="10.0" left="0.0" top="10.0" /></VBox.margin>
                 </Button>
-                <Button fx:id="btnImport" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#loadImportGPX" style="-fx-background-color: transparent; -fx-font-size: 16; -fx-alignment: center-left;" text="Import GPX activity">
-                    <VBox.margin><Insets bottom="10.0" left="10.0" top="10.0" /></VBox.margin>
+                <Button fx:id="btnImport" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#loadImportGPX" styleClass="menu-button" text="Import GPX activity">
+                    <VBox.margin><Insets bottom="10.0" left="0.0" top="10.0" /></VBox.margin>
                 </Button>
-                <Button fx:id="btnCurrent" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#loadViewCurrentActivity" style="-fx-background-color: transparent; -fx-font-size: 16; -fx-alignment: center-left;" text="View current activity">
-                    <VBox.margin><Insets bottom="10.0" left="10.0" top="10.0" /></VBox.margin>
+                <Button fx:id="btnCurrent" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#loadViewCurrentActivity" styleClass="menu-button" text="View current activity">
+                    <VBox.margin><Insets bottom="10.0" left="0.0" top="10.0" /></VBox.margin>
                 </Button>
                 <VBox VBox.vgrow="ALWAYS" />
                 <Button fx:id="btnLogout" mnemonicParsing="false" onAction="#logout" style="-fx-background-color: transparent; -fx-text-fill: red; -fx-font-size: 16; -fx-alignment: center-left;" text="Log out">
-                    <VBox.margin><Insets bottom="20.0" left="10.0" /></VBox.margin>
+                    <VBox.margin><Insets bottom="20.0" left="20.0" /></VBox.margin>
                 </Button>
             </children>
         </VBox>

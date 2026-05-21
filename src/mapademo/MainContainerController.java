@@ -64,26 +64,31 @@ public class MainContainerController implements Initializable {
     @FXML
     private void loadProfile(ActionEvent event) {
         loadView("Profile.fxml");
+        selectButton(btnProfile);
     }
 
     @FXML
     private void loadSessionHistory(ActionEvent event) {
         loadView("SessionHistory.fxml");
+        selectButton(btnSession);
     }
 
     @FXML
     private void loadActivityHistory(ActionEvent event) {
         loadView("ActivityHistory.fxml");
+        selectButton(btnActivity);
     }
 
     @FXML
     private void loadMapManagement(ActionEvent event) {
         loadView("MapManagement.fxml");
+        selectButton(btnMap);
     }
 
     @FXML
     private void loadImportGPX(ActionEvent event) {
         loadView("ImportGPXActivity.fxml");
+        selectButton(btnImport);
     }
 
     private upv.ipc.sportlib.Activity currentActivity = null;
@@ -102,6 +107,7 @@ public class MainContainerController implements Initializable {
         } else {
             loadView("ViewCurrentActivity.fxml");
         }
+        selectButton(btnCurrent);
     }
 
     @FXML
@@ -112,7 +118,21 @@ public class MainContainerController implements Initializable {
     @FXML
     private void logout(ActionEvent event) {
         setButtonsDisabled(true);
+        selectButton(null);
         loadView("Login.fxml");
+    }
+
+    private void selectButton(Button selectedButton) {
+        btnProfile.getStyleClass().remove("selected");
+        btnSession.getStyleClass().remove("selected");
+        btnActivity.getStyleClass().remove("selected");
+        btnMap.getStyleClass().remove("selected");
+        btnImport.getStyleClass().remove("selected");
+        btnCurrent.getStyleClass().remove("selected");
+
+        if (selectedButton != null) {
+            selectedButton.getStyleClass().add("selected");
+        }
     }
 
     private void loadView(String fxml) {

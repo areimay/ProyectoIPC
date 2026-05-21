@@ -40,7 +40,7 @@ public class LoginController implements Initializable {
     @FXML
     private Button registerButton;
     @FXML
-    private Text errorText;
+    private Label errorText;
     @FXML
     private VBox errorVBox;
     @FXML
@@ -109,9 +109,11 @@ public class LoginController implements Initializable {
                 loginGrid.getRowConstraints().get(5).setVgrow(Priority.ALWAYS);
             }
             
-            GridPane.setRowIndex(registerHBox, 5);
-            GridPane.setColumnIndex(registerHBox, 1);
-            GridPane.setValignment(registerHBox, VPos.BOTTOM);
+            if (registerHBox != null) {
+                GridPane.setRowIndex(registerHBox, 5);
+                GridPane.setColumnIndex(registerHBox, 1);
+                GridPane.setValignment(registerHBox, VPos.BOTTOM);
+            }
             
             GridPane.setRowIndex(registerButton, 5);
             GridPane.setColumnIndex(registerButton, 2);
@@ -156,9 +158,11 @@ public class LoginController implements Initializable {
                 loginGrid.getRowConstraints().get(5).setVgrow(Priority.SOMETIMES);
             }
             
-            GridPane.setRowIndex(registerHBox, 3);
-            GridPane.setColumnIndex(registerHBox, 1);
-            GridPane.setValignment(registerHBox, null);
+            if (registerHBox != null) {
+                GridPane.setRowIndex(registerHBox, 3);
+                GridPane.setColumnIndex(registerHBox, 1);
+                GridPane.setValignment(registerHBox, null);
+            }
             
             GridPane.setRowIndex(registerButton, 4);
             GridPane.setColumnIndex(registerButton, 2);
