@@ -177,7 +177,7 @@ public class LoginController implements Initializable {
         } else {
             errorText.setText("");
             MainContainerController.getInstance().setButtonsDisabled(false);
-            MainContainerController.getInstance().setView("FXMLDocument.fxml");
+            MainContainerController.getInstance().loadViewCurrentActivity();
         }
     }
 }
