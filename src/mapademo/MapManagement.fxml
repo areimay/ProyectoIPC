@@ -9,14 +9,14 @@
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.shape.Line?>
+<?import javafx.scene.control.Separator?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.TextFlow?>
 
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mapademo.MapManagementController">
+<AnchorPane fx:id="rootPane" id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mapademo.MapManagementController">
    <children>
       <TextFlow prefHeight="200.0" prefWidth="200.0" />
-      <GridPane AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+      <GridPane fx:id="mainGrid" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <columnConstraints>
             <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
          </columnConstraints>
@@ -30,7 +30,7 @@
             <RowConstraints maxHeight="367.5" minHeight="10.0" prefHeight="111.5" vgrow="SOMETIMES" />
          </rowConstraints>
          <children>
-            <GridPane prefHeight="49.0" prefWidth="725.0">
+            <GridPane fx:id="row0Grid" prefHeight="49.0" prefWidth="725.0">
               <columnConstraints>
                 <ColumnConstraints hgrow="SOMETIMES" maxWidth="330.0" minWidth="10.0" prefWidth="330.0" />
                   <ColumnConstraints hgrow="SOMETIMES" maxWidth="258.5" minWidth="0.0" prefWidth="228.0" />
@@ -41,23 +41,23 @@
                 <RowConstraints maxHeight="79.5" minHeight="0.0" prefHeight="15.5" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <Label prefHeight="30.0" prefWidth="294.0" text="Select a JPG file for the map">
+                  <Label fx:id="labelSelectJPG" prefHeight="30.0" prefWidth="294.0" text="Select a JPG file for the map">
                      <font>
                         <Font size="16.0" />
                      </font>
                   </Label>
-                  <Button mnemonicParsing="false" prefHeight="46.0" prefWidth="146.0" style="-fx-border-color: black; -fx-background-color: grey;" text="Select File" GridPane.columnIndex="2">
+                  <Button fx:id="buttonSelectFile" mnemonicParsing="false" prefHeight="46.0" prefWidth="146.0" style="-fx-border-color: black; -fx-background-color: grey;" text="Select File" GridPane.columnIndex="2">
                      <font>
                         <Font size="16.0" />
                      </font>
                   </Button>
-                  <Label prefHeight="23.0" prefWidth="167.0" text="Error: Selected file must be JPG" textFill="#ff0202" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                  <Label fx:id="labelErrorJPG" prefHeight="23.0" prefWidth="167.0" text="Error: Selected file must be JPG" textFill="#ff0202" GridPane.columnIndex="2" GridPane.rowIndex="1">
                      <GridPane.margin>
                         <Insets bottom="5.0" />
                      </GridPane.margin></Label>
                </children>
             </GridPane>
-            <GridPane GridPane.rowIndex="1">
+            <GridPane fx:id="row1Grid" GridPane.rowIndex="1">
               <columnConstraints>
                 <ColumnConstraints hgrow="SOMETIMES" maxWidth="318.5" minWidth="10.0" prefWidth="318.5" />
                 <ColumnConstraints hgrow="SOMETIMES" maxWidth="412.5" minWidth="10.0" prefWidth="403.5" />
@@ -67,25 +67,25 @@
                   <RowConstraints maxHeight="8.5" minHeight="4.5" prefHeight="4.5" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <Label text="Map Name">
+                  <Label fx:id="labelMapName1" text="Map Name">
                      <font>
                         <Font size="16.0" />
                      </font>
                   </Label>
-                  <TextField prefHeight="27.0" prefWidth="379.0" style="-fx-background-color: grey; -fx-border-color: black;" GridPane.columnIndex="1" />
-                  <Label text="Map Name">
+                  <TextField fx:id="textMapName" prefHeight="27.0" prefWidth="379.0" style="-fx-background-color: grey; -fx-border-color: black;" GridPane.columnIndex="1" />
+                  <Label fx:id="labelMapName2" text="Map Name">
                      <font>
                         <Font size="16.0" />
                      </font>
                   </Label>
-                  <Label text="Map Name">
+                  <Label fx:id="labelMapName3" text="Map Name">
                      <font>
                         <Font size="16.0" />
                      </font>
                   </Label>
                </children>
             </GridPane>
-            <GridPane prefHeight="163.0" prefWidth="486.0" GridPane.rowIndex="2">
+            <GridPane fx:id="row2Grid" prefHeight="163.0" prefWidth="486.0" GridPane.rowIndex="2">
               <columnConstraints>
                 <ColumnConstraints hgrow="SOMETIMES" maxWidth="351.0" minWidth="10.0" prefWidth="231.5" />
                 <ColumnConstraints hgrow="SOMETIMES" maxWidth="249.5" minWidth="0.0" prefWidth="200.5" />
@@ -100,43 +100,43 @@
                   <RowConstraints maxHeight="307.0" minHeight="10.0" prefHeight="59.0" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <Label text="Bounding Box Coordinates:">
+                  <Label fx:id="labelBoundingBoxTitle" text="Bounding Box Coordinates:">
                      <font>
                         <Font name="System Bold" size="16.0" />
                      </font>
                   </Label>
-                  <Label prefHeight="20.0" prefWidth="230.0" text="Error: Coordinates must be written in valid" textFill="#fa0606" GridPane.rowIndex="1" />
-                  <Label text="Minimum Latitude (South)" GridPane.columnIndex="1">
+                  <Label fx:id="labelErrorCoords1" prefHeight="20.0" prefWidth="230.0" text="Error: Coordinates must be written in valid" textFill="#fa0606" GridPane.rowIndex="1" />
+                  <Label fx:id="labelMinLatSouth" text="Minimum Latitude (South)" GridPane.columnIndex="1">
                      <font>
                         <Font size="16.0" />
                      </font>
                   </Label>
-                  <TextField prefHeight="12.0" prefWidth="63.0" style="-fx-background-color: grey; -fx-border-color: black;" GridPane.columnIndex="2">
+                  <TextField fx:id="textMinLatSouth" prefHeight="12.0" prefWidth="63.0" style="-fx-background-color: grey; -fx-border-color: black;" GridPane.columnIndex="2">
                      <GridPane.margin>
                         <Insets top="10.0" />
                      </GridPane.margin></TextField>
-                  <Label text="decimal numbers" textFill="#fa0606" GridPane.rowIndex="2" />
-                  <Label text="Minimum Latitude (North)" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                  <Label fx:id="labelErrorCoords2" text="decimal numbers" textFill="#fa0606" GridPane.rowIndex="2" />
+                  <Label fx:id="labelMinLatNorth" text="Minimum Latitude (North)" GridPane.columnIndex="1" GridPane.rowIndex="3">
                      <font>
                         <Font size="16.0" />
                      </font>
                   </Label>
-                  <TextField prefHeight="30.0" prefWidth="372.0" style="-fx-background-color: grey; -fx-border-color: black;" GridPane.columnIndex="2" GridPane.rowIndex="3" />
-                  <Label text="Minimum Longitude (West)" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                  <TextField fx:id="textMinLatNorth" prefHeight="30.0" prefWidth="372.0" style="-fx-background-color: grey; -fx-border-color: black;" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+                  <Label fx:id="labelMinLonWest" text="Minimum Longitude (West)" GridPane.columnIndex="1" GridPane.rowIndex="4">
                      <font>
                         <Font size="16.0" />
                      </font>
                   </Label>
-                  <TextField prefHeight="30.0" prefWidth="372.0" style="-fx-background-color: grey; -fx-border-color: black;" GridPane.columnIndex="2" GridPane.rowIndex="4" />
-                  <Label text="Minimum Longitude (East)" GridPane.columnIndex="1" GridPane.rowIndex="5">
+                  <TextField fx:id="textMinLonWest" prefHeight="30.0" prefWidth="372.0" style="-fx-background-color: grey; -fx-border-color: black;" GridPane.columnIndex="2" GridPane.rowIndex="4" />
+                  <Label fx:id="labelMinLonEast" text="Minimum Longitude (East)" GridPane.columnIndex="1" GridPane.rowIndex="5">
                      <font>
                         <Font size="16.0" />
                      </font>
                   </Label>
-                  <TextField prefHeight="30.0" prefWidth="372.0" style="-fx-background-color: grey; -fx-border-color: black;" GridPane.columnIndex="2" GridPane.rowIndex="5" />
+                  <TextField fx:id="textMinLonEast" prefHeight="30.0" prefWidth="372.0" style="-fx-background-color: grey; -fx-border-color: black;" GridPane.columnIndex="2" GridPane.rowIndex="5" />
                </children>
             </GridPane>
-            <GridPane GridPane.rowIndex="3">
+            <GridPane fx:id="row3Grid" GridPane.rowIndex="3">
               <columnConstraints>
                 <ColumnConstraints hgrow="SOMETIMES" maxWidth="490.0" minWidth="10.0" prefWidth="323.0" />
                 <ColumnConstraints hgrow="SOMETIMES" maxWidth="394.5" minWidth="10.0" prefWidth="299.0" />
@@ -146,20 +146,20 @@
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <Label text="Map succesfully loaded" textFill="#0aee30" GridPane.columnIndex="1">
+                  <Label fx:id="labelLoaded" text="Map succesfully loaded" textFill="#0aee30" GridPane.columnIndex="1">
                      <font>
                         <Font size="16.0" />
                      </font>
                   </Label>
-                  <Button mnemonicParsing="false" style="-fx-background-color: #4e95d9;" text="SAVE MAP" textFill="#f9fbfc" GridPane.columnIndex="2">
+                  <Button fx:id="buttonSaveMap" mnemonicParsing="false" style="-fx-background-color: #4e95d9;" text="SAVE MAP" textFill="#f9fbfc" GridPane.columnIndex="2">
                      <font>
                         <Font size="16.0" />
                      </font>
                   </Button>
                </children>
             </GridPane>
-            <Line endX="623.7929077148438" endY="0.3426979184150696" startX="-100.0" GridPane.rowIndex="4" />
-            <GridPane GridPane.halignment="RIGHT" GridPane.rowIndex="6">
+            <Separator fx:id="dividerLine" GridPane.rowIndex="4" />
+            <GridPane fx:id="row6Grid" GridPane.halignment="RIGHT" GridPane.rowIndex="6">
               <columnConstraints>
                 <ColumnConstraints hgrow="SOMETIMES" maxWidth="581.5" minWidth="10.0" prefWidth="572.5" />
                 <ColumnConstraints hgrow="SOMETIMES" maxWidth="238.0" minWidth="10.0" prefWidth="73.5" />
@@ -171,8 +171,8 @@
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <Slider maxHeight="1.7976931348623157E308" orientation="VERTICAL" prefHeight="90.0" prefWidth="118.0" GridPane.columnIndex="2" GridPane.rowSpan="3" GridPane.vgrow="ALWAYS" />
-                  <Label alignment="CENTER_RIGHT" prefHeight="27.0" prefWidth="584.0" style="-fx-background-color: #f2f2f2; -fx-border-color: black;" text="ExampleMap1 (4,3MB)​" textAlignment="RIGHT" GridPane.halignment="RIGHT">
+                  <Slider maxHeight="1.7976931348623157E308" orientation="VERTICAL" prefHeight="90.0" prefWidth="30.0" GridPane.columnIndex="2" GridPane.rowSpan="3" GridPane.vgrow="ALWAYS" />
+                  <Label alignment="CENTER_RIGHT" prefHeight="27.0" maxWidth="1.7976931348623157E308" style="-fx-background-color: #f2f2f2; -fx-border-color: black;" text="ExampleMap1 (4,3MB)​" textAlignment="RIGHT">
                      <font>
                         <Font size="16.0" />
                      </font>
@@ -180,7 +180,7 @@
                         <Insets />
                      </opaqueInsets>
                   </Label>
-                  <Label alignment="CENTER_RIGHT" prefHeight="27.0" prefWidth="574.0" style="-fx-background-color: #f2f2f2; -fx-border-color: black;" text="ExampleMap2 (5,9MB)​" textAlignment="RIGHT" GridPane.rowIndex="1">
+                  <Label alignment="CENTER_RIGHT" prefHeight="27.0" maxWidth="1.7976931348623157E308" style="-fx-background-color: #f2f2f2; -fx-border-color: black;" text="ExampleMap2 (5,9MB)​" textAlignment="RIGHT" GridPane.rowIndex="1">
                      <font>
                         <Font size="16.0" />
                      </font>
@@ -188,7 +188,7 @@
                         <Insets />
                      </opaqueInsets>
                   </Label>
-                  <Label alignment="CENTER_RIGHT" prefHeight="27.0" prefWidth="591.0" style="-fx-background-color: #f2f2f2; -fx-border-color: black;" text="ExampleMap3 (7,1MB)​" textAlignment="RIGHT" GridPane.rowIndex="2">
+                  <Label alignment="CENTER_RIGHT" prefHeight="27.0" maxWidth="1.7976931348623157E308" style="-fx-background-color: #f2f2f2; -fx-border-color: black;" text="ExampleMap3 (7,1MB)​" textAlignment="RIGHT" GridPane.rowIndex="2">
                      <font>
                         <Font size="16.0" />
                      </font>
@@ -231,7 +231,7 @@
                   </Label>
                </children>
             </GridPane>
-            <Label text="My maps:" GridPane.rowIndex="5">
+            <Label fx:id="labelMyMaps" text="My maps:" GridPane.rowIndex="5">
                <font>
                   <Font size="16.0" />
                </font>
