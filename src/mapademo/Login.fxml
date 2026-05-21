@@ -8,11 +8,12 @@
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<GridPane hgap="10.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" vgap="10.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mapademo.LoginController">
+<GridPane fx:id="loginGrid" hgap="10.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" vgap="10.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mapademo.LoginController">
   <columnConstraints>
     <ColumnConstraints hgrow="SOMETIMES" maxWidth="301.59999999999997" minWidth="0.0" prefWidth="301.59999999999997" />
     <ColumnConstraints hgrow="SOMETIMES" maxWidth="418.00000000000006" minWidth="0.0" prefWidth="72.0" />
@@ -36,14 +37,19 @@
       <Label style="-fx-font-size: 15;" text="Password" GridPane.rowIndex="3" />
       <TextField fx:id="text_user" GridPane.rowIndex="2" />
       <PasswordField GridPane.rowIndex="4" />
-      <HBox alignment="BOTTOM_RIGHT" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
+      <HBox fx:id="registerHBox" alignment="BOTTOM_RIGHT" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
          <children>
             <Text fill="#4e95d9" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 20;" text="Don't have an account? Create one here!" textAlignment="CENTER" wrappingWidth="229.59722900390625" />
          </children></HBox>
       <Text fill="#f71a0a" strokeType="OUTSIDE" strokeWidth="0.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
       <Text fill="#ff0303" strokeType="OUTSIDE" strokeWidth="0.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-      <Button mnemonicParsing="false" onAction="#pressedstart" prefHeight="26.0" prefWidth="72.0" style="-fx-background-color: #4e95d9;" text="REGISTER" textFill="#fcfcfc" GridPane.columnIndex="2" GridPane.rowIndex="4" />
-      <Text fill="RED" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 25;" text="ERROR;Incorrect credentials" wrappingWidth="422.5253448486328" GridPane.rowIndex="5" />
+      <Button fx:id="registerButton" mnemonicParsing="false" onAction="#pressedstart" prefHeight="26.0" prefWidth="72.0" style="-fx-background-color: #4e95d9;" text="REGISTER" textFill="#fcfcfc" GridPane.columnIndex="2" GridPane.rowIndex="4" />
+      <VBox fx:id="errorVBox" spacing="10.0" GridPane.rowIndex="5" GridPane.valignment="TOP">
+         <children>
+            <Text fx:id="errorText" fill="RED" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 12;" text="ERROR;Incorrect credentials" wrappingWidth="422.5253448486328" />
+            <Button fx:id="loginButton" mnemonicParsing="false" onAction="#pressedlogin" prefHeight="26.0" prefWidth="72.0" style="-fx-background-color: #4e95d9;" text="LOG IN" textFill="#fcfcfc" />
+         </children>
+      </VBox>
    </children>
    <padding>
       <Insets bottom="10.0" left="25.0" right="25.0" top="25.0" />

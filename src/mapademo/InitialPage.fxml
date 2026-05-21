@@ -16,7 +16,7 @@
                <children>
                   <Label prefHeight="54.0" prefWidth="224.0" text="       You are not logged in" textAlignment="CENTER">
                      <VBox.margin>
-                        <Insets left="200.0" />
+                        <Insets />
                      </VBox.margin>
                      <font>
                         <Font size="18.0" />
@@ -24,7 +24,7 @@
                   </Label>
                   <Label text="To use this service, please identify yourself">
                      <VBox.margin>
-                        <Insets left="200.0" />
+                        <Insets />
                      </VBox.margin>
                      <font>
                         <Font size="18.0" />
@@ -32,7 +32,7 @@
                   </Label>
                   <Button mnemonicParsing="false" prefHeight="66.0" prefWidth="180.0" style="-fx-background-color: #4e95d9;" text="LOG IN" textFill="WHITE">
                      <VBox.margin>
-                        <Insets left="200.0" />
+                        <Insets />
                      </VBox.margin>
                      <font>
                         <Font name="System Bold" size="30.0" />
@@ -43,12 +43,12 @@
                         <Font size="18.0" />
                      </font>
                      <VBox.margin>
-                        <Insets left="200.0" top="100.0" />
+                        <Insets top="100.0" />
                      </VBox.margin>
                   </Label>
                   <Button mnemonicParsing="false" prefHeight="32.0" prefWidth="146.0" style="-fx-background-color: #4e95d9;" text="Register" textFill="WHITE">
                      <VBox.margin>
-                        <Insets left="200.0" />
+                        <Insets />
                      </VBox.margin>
                      <font>
                         <Font size="15.0" />

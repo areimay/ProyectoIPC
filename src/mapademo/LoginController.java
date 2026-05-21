@@ -14,11 +14,15 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
+import javafx.scene.layout.RowConstraints;
+import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.Priority;
+import javafx.geometry.VPos;
+import javafx.stage.Stage;
 
-/**
- *
- * @author jsoler
- */
 public class LoginController implements Initializable {
     @FXML
     private Label labelMessage;
@@ -26,26 +30,154 @@ public class LoginController implements Initializable {
     private Text message_user;
     @FXML
     private TextField text_user;
+    @FXML
+    private GridPane loginGrid;
+    @FXML
+    private HBox registerHBox;
+    @FXML
+    private Button registerButton;
+    @FXML
+    private Text errorText;
+    @FXML
+    private VBox errorVBox;
+    @FXML
+    private Button loginButton;
     
-    //=========================================================
-    // event handler, fired when button is clicked or 
-    //                      when the button has the focus and enter is pressed
     private void handleButtonAction(ActionEvent event) {
         labelMessage.setText("Hello, this is your first JavaFX project - IPC");
     }
     
-    //=========================================================
-    // you must initialize here all related with the object 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
+        loginGrid.sceneProperty().addListener((obsScene, oldScene, newScene) -> {
+            if (newScene != null) {
+                newScene.windowProperty().addListener((obsWindow, oldWindow, newWindow) -> {
+                    if (newWindow != null) {
+                        Stage stage = (Stage) newWindow;
+                        stage.maximizedProperty().addListener((obsMax, oldMax, newMax) -> {
+                            updateLayout(newMax || stage.isFullScreen());
+                        });
+                        stage.fullScreenProperty().addListener((obsFS, oldFS, newFS) -> {
+                            updateLayout(newFS || stage.isMaximized());
+                        });
+                        updateLayout(stage.isMaximized() || stage.isFullScreen());
+                    }
+                });
+            }
+        });
     }    
+
+    private void updateLayout(boolean fullscreen) {
+        if (fullscreen) {
+            loginGrid.setMaxWidth(Double.MAX_VALUE);
+            loginGrid.setMaxHeight(Double.MAX_VALUE);
+            loginGrid.setVgap(2.0);
+            
+            if (loginGrid.getColumnConstraints().size() > 2) {
+                loginGrid.getColumnConstraints().get(0).setMaxWidth(Double.MAX_VALUE);
+                loginGrid.getColumnConstraints().get(1).setMaxWidth(Double.MAX_VALUE);
+                loginGrid.getColumnConstraints().get(2).setMaxWidth(Double.MAX_VALUE);
+                
+                loginGrid.getColumnConstraints().get(0).setPrefWidth(301.6);
+                loginGrid.getColumnConstraints().get(1).setPrefWidth(100.0);
+                loginGrid.getColumnConstraints().get(2).setPrefWidth(150.0);
+            }
+            
+            if (loginGrid.getRowConstraints().size() > 5) {
+                loginGrid.getRowConstraints().get(0).setMaxHeight(Double.MAX_VALUE);
+                loginGrid.getRowConstraints().get(1).setMaxHeight(Double.MAX_VALUE);
+                loginGrid.getRowConstraints().get(2).setMaxHeight(Double.MAX_VALUE);
+                loginGrid.getRowConstraints().get(3).setMaxHeight(Double.MAX_VALUE);
+                loginGrid.getRowConstraints().get(4).setMaxHeight(Double.MAX_VALUE);
+                loginGrid.getRowConstraints().get(5).setMaxHeight(Double.MAX_VALUE);
+                
+                loginGrid.getRowConstraints().get(0).setPrefHeight(60.8);
+                loginGrid.getRowConstraints().get(1).setPrefHeight(15.0);
+                loginGrid.getRowConstraints().get(2).setPrefHeight(30.8);
+                loginGrid.getRowConstraints().get(3).setPrefHeight(15.0);
+                loginGrid.getRowConstraints().get(4).setPrefHeight(35.8);
+                loginGrid.getRowConstraints().get(5).setPrefHeight(150.0);
+                
+                loginGrid.getRowConstraints().get(0).setVgrow(Priority.NEVER);
+                loginGrid.getRowConstraints().get(1).setVgrow(Priority.NEVER);
+                loginGrid.getRowConstraints().get(2).setVgrow(Priority.NEVER);
+                loginGrid.getRowConstraints().get(3).setVgrow(Priority.NEVER);
+                loginGrid.getRowConstraints().get(4).setVgrow(Priority.NEVER);
+                loginGrid.getRowConstraints().get(5).setVgrow(Priority.ALWAYS);
+            }
+            
+            GridPane.setRowIndex(registerHBox, 5);
+            GridPane.setColumnIndex(registerHBox, 1);
+            GridPane.setValignment(registerHBox, VPos.BOTTOM);
+            
+            GridPane.setRowIndex(registerButton, 5);
+            GridPane.setColumnIndex(registerButton, 2);
+            GridPane.setValignment(registerButton, VPos.BOTTOM);
+            
+            GridPane.setValignment(errorVBox, VPos.TOP);
+        } else {
+            loginGrid.setMaxWidth(600.0);
+            loginGrid.setMaxHeight(400.0);
+            loginGrid.setVgap(10.0);
+            
+            if (loginGrid.getColumnConstraints().size() > 2) {
+                loginGrid.getColumnConstraints().get(0).setMaxWidth(301.6);
+                loginGrid.getColumnConstraints().get(1).setMaxWidth(418.0);
+                loginGrid.getColumnConstraints().get(2).setMaxWidth(418.0);
+                
+                loginGrid.getColumnConstraints().get(0).setPrefWidth(301.6);
+                loginGrid.getColumnConstraints().get(1).setPrefWidth(72.0);
+                loginGrid.getColumnConstraints().get(2).setPrefWidth(159.4);
+            }
+            
+            if (loginGrid.getRowConstraints().size() > 5) {
+                loginGrid.getRowConstraints().get(0).setMaxHeight(60.8);
+                loginGrid.getRowConstraints().get(1).setMaxHeight(60.6);
+                loginGrid.getRowConstraints().get(2).setMaxHeight(124.6);
+                loginGrid.getRowConstraints().get(3).setMaxHeight(165.8);
+                loginGrid.getRowConstraints().get(4).setMaxHeight(246.4);
+                loginGrid.getRowConstraints().get(5).setMaxHeight(210.2);
+                
+                loginGrid.getRowConstraints().get(0).setPrefHeight(60.8);
+                loginGrid.getRowConstraints().get(1).setPrefHeight(28.2);
+                loginGrid.getRowConstraints().get(2).setPrefHeight(30.8);
+                loginGrid.getRowConstraints().get(3).setPrefHeight(26.8);
+                loginGrid.getRowConstraints().get(4).setPrefHeight(35.8);
+                loginGrid.getRowConstraints().get(5).setPrefHeight(137.4);
+                
+                loginGrid.getRowConstraints().get(0).setVgrow(Priority.SOMETIMES);
+                loginGrid.getRowConstraints().get(1).setVgrow(Priority.SOMETIMES);
+                loginGrid.getRowConstraints().get(2).setVgrow(Priority.SOMETIMES);
+                loginGrid.getRowConstraints().get(3).setVgrow(Priority.SOMETIMES);
+                loginGrid.getRowConstraints().get(4).setVgrow(Priority.SOMETIMES);
+                loginGrid.getRowConstraints().get(5).setVgrow(Priority.SOMETIMES);
+            }
+            
+            GridPane.setRowIndex(registerHBox, 3);
+            GridPane.setColumnIndex(registerHBox, 1);
+            GridPane.setValignment(registerHBox, null);
+            
+            GridPane.setRowIndex(registerButton, 4);
+            GridPane.setColumnIndex(registerButton, 2);
+            GridPane.setValignment(registerButton, null);
+            
+            GridPane.setValignment(errorVBox, VPos.TOP);
+        }
+    }
 
     @FXML
     private void pressedstart(ActionEvent event) {
-        message_user.setText("Welcome "+text_user.getText());
-
-
+        if (message_user != null) {
+            message_user.setText("Welcome "+text_user.getText());
+        }
     }
-    
+
+    @FXML
+    private void pressedlogin(ActionEvent event) {
+        if (text_user.getText().isEmpty()) {
+            errorText.setText("ERROR;Incorrect credentials");
+        } else {
+            errorText.setText("");
+        }
+    }
 }
