@@ -38,8 +38,8 @@
                     <VBox.margin><Insets bottom="10.0" left="0.0" top="10.0" /></VBox.margin>
                 </Button>
                 <VBox VBox.vgrow="ALWAYS" />
-                <Button fx:id="btnLogout" mnemonicParsing="false" onAction="#logout" style="-fx-background-color: transparent; -fx-text-fill: red; -fx-font-size: 16; -fx-alignment: center-left;" text="Log out">
-                    <VBox.margin><Insets bottom="20.0" left="20.0" /></VBox.margin>
+                <Button fx:id="btnLogout" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#logout" styleClass="menu-button, logout-button" text="Log out">
+                    <VBox.margin><Insets bottom="20.0" left="0.0" /></VBox.margin>
                 </Button>
             </children>
         </VBox>

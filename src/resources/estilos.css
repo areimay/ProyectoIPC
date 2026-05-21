@@ -88,3 +88,12 @@
     -fx-border-color: #4e95d9;
     -fx-border-width: 0 0 0 4;
 }
+
+.menu-button.logout-button {
+    -fx-text-fill: #d9534f;
+}
+
+.menu-button.logout-button:hover {
+    -fx-background-color: #fdf2f2;
+    -fx-text-fill: #c9302c;
+}
