@@ -125,28 +125,28 @@
                   <Text strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 15;" text="Detail of past sessions (In descending order)" />
                   <GridPane GridPane.rowIndex="2">
                     <columnConstraints>
-                      <ColumnConstraints hgrow="SOMETIMES" maxWidth="284.79998779296875" minWidth="10.0" prefWidth="281.5999755859375" />
-                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="168.0" minWidth="10.0" prefWidth="70.4000244140625" />
-                      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                      <ColumnConstraints halignment="RIGHT" hgrow="SOMETIMES" maxWidth="399.3999877929688" minWidth="10.0" prefWidth="324.6000244140625" />
+                        <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" maxWidth="442.39996337890625" minWidth="10.0" prefWidth="96.5999755859375" />
+                      <ColumnConstraints hgrow="SOMETIMES" maxWidth="389.19995117187494" minWidth="10.0" prefWidth="334.3999755859375" />
                     </columnConstraints>
                     <rowConstraints>
                       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                     </rowConstraints>
                      <children>
-                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Page 1 of 5" textAlignment="RIGHT" wrappingWidth="263.75390625" />
-                        <Button mnemonicParsing="false" text="Previous" GridPane.columnIndex="1" />
-                        <Button mnemonicParsing="false" text="Next" GridPane.columnIndex="2" />
+                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Page 1 of 5" textAlignment="RIGHT" wrappingWidth="61.35387563705444" GridPane.columnIndex="1" />
+                        <Button fx:id="PreviousButton" alignment="CENTER" mnemonicParsing="false" prefHeight="26.0" prefWidth="70.0" text="Previous" />
+                        <Button fx:id="NextButton" mnemonicParsing="false" text="Next" GridPane.columnIndex="2" />
                      </children>
                   </GridPane>
                   <TableView prefHeight="200.0" prefWidth="200.0">
                     <columns>
-                      <TableColumn prefWidth="72.0" text="Date" />
-                      <TableColumn prefWidth="66.0" text="Start Time" />
-                        <TableColumn prefWidth="87.0" text="End Time" />
-                        <TableColumn prefWidth="75.0" text="Duration" />
-                        <TableColumn prefWidth="75.0" text="Imported" />
-                        <TableColumn prefWidth="75.0" text="Viewed" />
-                        <TableColumn prefWidth="75.0" text="Annotations" />
+                      <TableColumn minWidth="0.0" prefWidth="107.0" text="Date" />
+                      <TableColumn minWidth="0.0" prefWidth="107.0" text="Start Time" />
+                        <TableColumn minWidth="0.0" prefWidth="107.0" text="End Time" />
+                        <TableColumn minWidth="0.0" prefWidth="107.0" text="Duration" />
+                        <TableColumn minWidth="0.0" prefWidth="107.0" text="Imported" />
+                        <TableColumn minWidth="0.0" prefWidth="107.0" text="Viewed" />
+                        <TableColumn prefWidth="107.0" text="Annotations" />
                     </columns>
                      <opaqueInsets>
                         <Insets />
