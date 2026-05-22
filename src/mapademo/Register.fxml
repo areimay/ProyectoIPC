@@ -1,170 +1,115 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mapademo.RegisterController">
-  <columnConstraints>
-    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-  </columnConstraints>
-  <rowConstraints>
-    <RowConstraints maxHeight="52.599981689453124" minHeight="0.0" prefHeight="20.2" vgrow="SOMETIMES" />
-    <RowConstraints maxHeight="145.6" minHeight="10.0" prefHeight="71.19998779296876" vgrow="SOMETIMES" />
-    <RowConstraints maxHeight="122.00000610351563" minHeight="10.0" prefHeight="76.19999389648439" vgrow="SOMETIMES" />
-      <RowConstraints maxHeight="119.20000610351559" minHeight="10.0" prefHeight="78.39999389648438" vgrow="SOMETIMES" />
-      <RowConstraints maxHeight="143.19999999999996" minHeight="10.0" prefHeight="49.59996337890621" vgrow="SOMETIMES" />
-      <RowConstraints maxHeight="98.40003662109376" minHeight="0.0" prefHeight="68.79998779296875" vgrow="SOMETIMES" />
-      <RowConstraints maxHeight="50.60001220703123" minHeight="4.800012207031273" prefHeight="37.60001220703123" vgrow="SOMETIMES" />
-  </rowConstraints>
+<StackPane alignment="CENTER" prefHeight="600.0" prefWidth="700.0" style="-fx-background-color: #ffffff;" stylesheets="@../resources/estilos.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mapademo.RegisterController">
    <children>
-      <Text fill="#4e95d9" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 25;" text="REGISTER" textAlignment="CENTER" wrappingWidth="596.776317358017">
-         <font>
-            <Font size="36.0" />
-         </font>
-      </Text>
-      <GridPane GridPane.rowIndex="1">
-        <columnConstraints>
-          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-        </columnConstraints>
-        <rowConstraints>
-          <RowConstraints maxHeight="65.6" minHeight="10.0" prefHeight="29.199991607666014" vgrow="SOMETIMES" />
-          <RowConstraints maxHeight="42.799993896484374" minHeight="0.0" prefHeight="37.60001449584961" vgrow="SOMETIMES" />
-          <RowConstraints maxHeight="82.00000610351562" minHeight="10.0" prefHeight="33.59998550415039" vgrow="SOMETIMES" />
-        </rowConstraints>
+      <VBox alignment="CENTER" fillWidth="true" maxWidth="440.0" spacing="12.0" style="-fx-background-color: #ffffff; -fx-padding: 20 30 20 30;">
          <children>
-            <Text strokeType="OUTSIDE" strokeWidth="0.0" text=" Nickname *" textAlignment="CENTER" wrappingWidth="105.78096008300781" />
-            <GridPane GridPane.rowIndex="1">
-              <columnConstraints>
-                <ColumnConstraints hgrow="SOMETIMES" maxWidth="361.5999755859375" minWidth="10.0" prefWidth="24.80000000000001" />
-                <ColumnConstraints hgrow="SOMETIMES" maxWidth="433.4000244140625" minWidth="10.0" prefWidth="433.4000244140625" />
-                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="431.20001220703125" minWidth="10.0" prefWidth="156.5999755859375" />
-              </columnConstraints>
-              <rowConstraints>
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-              </rowConstraints>
+            <!-- Title from Prototype -->
+            <Text fill="#4e95d9" strokeType="OUTSIDE" strokeWidth="0.0" text="REGISTER" textAlignment="CENTER">
+               <font>
+                  <Font name="System Bold" size="32.0" />
+               </font>
+               <VBox.margin>
+                  <Insets bottom="10.0" />
+               </VBox.margin>
+            </Text>
+
+            <!-- Nickname -->
+            <VBox spacing="4.0" alignment="CENTER_LEFT">
                <children>
-                  <TextField fx:id="text_user" style="-fx-background-color: #9fb0b4;" GridPane.columnIndex="1" />
+                  <Label style="-fx-font-weight: bold; -fx-text-fill: #333333; -fx-font-size: 13px;" text="Nickname *" />
+                  <TextField fx:id="text_user" prefHeight="32.0" style="-fx-background-color: #e2e8f0; -fx-background-radius: 4px; -fx-border-color: #cbd5e1; -fx-border-width: 1px; -fx-border-radius: 4px; -fx-padding: 0 10 0 10; -fx-font-size: 13px;" promptText="Choose a nickname" />
+                  <Text fx:id="error_nickname" visible="false" fill="#ff3333" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 11px;" text="Between 6 and 15 characters. Only letters, numbers, hyphens and underscores." wrappingWidth="380.0" managed="${error_nickname.visible}" />
                </children>
-            </GridPane>
-            <Text fx:id="error_nickname" visible="false" fill="#fa1717" strokeType="OUTSIDE" strokeWidth="0.0" text="Between 6 and 15 characters.Only letters,numbers,hypen or sub-hyphen" textAlignment="CENTER" wrappingWidth="465.98304176330566" GridPane.rowIndex="2" />
-         </children>
-      </GridPane>
-      <GridPane GridPane.rowIndex="2">
-         <columnConstraints>
-            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-         </columnConstraints>
-         <rowConstraints>
-            <RowConstraints maxHeight="65.6" minHeight="10.0" prefHeight="29.199991607666014" vgrow="SOMETIMES" />
-            <RowConstraints maxHeight="42.799993896484374" minHeight="0.0" prefHeight="37.60001449584961" vgrow="SOMETIMES" />
-            <RowConstraints maxHeight="82.00000610351562" minHeight="10.0" prefHeight="33.59998550415039" vgrow="SOMETIMES" />
-         </rowConstraints>
-         <children>
-            <Text strokeType="OUTSIDE" strokeWidth="0.0" text=" Email *" textAlignment="CENTER" wrappingWidth="80.18098449707031" />
-            <GridPane GridPane.rowIndex="1">
-               <columnConstraints>
-                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="361.5999755859375" minWidth="10.0" prefWidth="24.80000000000001" />
-                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="433.4000244140625" minWidth="10.0" prefWidth="433.4000244140625" />
-                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="431.20001220703125" minWidth="10.0" prefWidth="156.5999755859375" />
-               </columnConstraints>
-               <rowConstraints>
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-               </rowConstraints>
+            </VBox>
+
+            <!-- E-mail -->
+            <VBox spacing="4.0" alignment="CENTER_LEFT">
                <children>
-                  <TextField fx:id="text_user1" style="-fx-background-color: #9fb0b4;" GridPane.columnIndex="1" />
+                  <Label style="-fx-font-weight: bold; -fx-text-fill: #333333; -fx-font-size: 13px;" text="E-mail *" />
+                  <TextField fx:id="text_user1" prefHeight="32.0" style="-fx-background-color: #e2e8f0; -fx-background-radius: 4px; -fx-border-color: #cbd5e1; -fx-border-width: 1px; -fx-border-radius: 4px; -fx-padding: 0 10 0 10; -fx-font-size: 13px;" promptText="Enter your email address" />
+                  <Text fx:id="error_email" visible="false" fill="#ff3333" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 11px;" text="Invalid format (usuario@dominio)" wrappingWidth="380.0" managed="${error_email.visible}" />
                </children>
-            </GridPane>
-            <Text fx:id="error_email" visible="false" fill="#fa1717" strokeType="OUTSIDE" strokeWidth="0.0" text="Invalid Format (Try usuario@dominio)" textAlignment="CENTER" wrappingWidth="269.18299293518066" GridPane.rowIndex="2" />
-         </children>
-      </GridPane>
-      <GridPane GridPane.rowIndex="3">
-         <columnConstraints>
-            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-         </columnConstraints>
-         <rowConstraints>
-            <RowConstraints maxHeight="65.6" minHeight="10.0" prefHeight="29.199991607666014" vgrow="SOMETIMES" />
-            <RowConstraints maxHeight="42.799993896484374" minHeight="0.0" prefHeight="37.60001449584961" vgrow="SOMETIMES" />
-            <RowConstraints maxHeight="82.00000610351562" minHeight="10.0" prefHeight="33.59998550415039" vgrow="SOMETIMES" />
-         </rowConstraints>
-         <children>
-            <Text strokeType="OUTSIDE" strokeWidth="0.0" text=" Password *" textAlignment="CENTER" wrappingWidth="105.78096008300781" />
-            <GridPane GridPane.rowIndex="1">
-               <columnConstraints>
-                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="361.5999755859375" minWidth="10.0" prefWidth="24.80000000000001" />
-                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="433.4000244140625" minWidth="10.0" prefWidth="433.4000244140625" />
-                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="431.20001220703125" minWidth="10.0" prefWidth="156.5999755859375" />
-               </columnConstraints>
-               <rowConstraints>
-                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-               </rowConstraints>
+            </VBox>
+
+            <!-- Password -->
+            <VBox spacing="4.0" alignment="CENTER_LEFT">
                <children>
-                  <PasswordField fx:id="text_password" style="-fx-background-color: #9fb0b4;" GridPane.columnIndex="1" />
+                  <Label style="-fx-font-weight: bold; -fx-text-fill: #333333; -fx-font-size: 13px;" text="Password *" />
+                  <PasswordField fx:id="text_password" prefHeight="32.0" style="-fx-background-color: #e2e8f0; -fx-background-radius: 4px; -fx-border-color: #cbd5e1; -fx-border-width: 1px; -fx-border-radius: 4px; -fx-padding: 0 10 0 10; -fx-font-size: 13px;" promptText="Choose a strong password" />
+                  <Text fx:id="error_password" visible="false" fill="#ff3333" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 11px;" text="Between 8-20 characters. At least one uppercase, one lowercase, one number and a symbol." wrappingWidth="380.0" managed="${error_password.visible}" />
                </children>
-            </GridPane>
-            <Text fx:id="error_password" visible="false" fill="#fa1717" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 12;" text="Between 8 and 20 characters.Must include at least one capital and lower case letter, a number and a symbol" textAlignment="RIGHT" wrappingWidth="597.1829929351807" GridPane.rowIndex="2" />
-         </children>
-      </GridPane>
-      <GridPane GridPane.rowIndex="4">
-        <columnConstraints>
-          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-        </columnConstraints>
-        <rowConstraints>
-          <RowConstraints maxHeight="65.79996337890626" minHeight="10.0" prefHeight="25.79995956420899" vgrow="SOMETIMES" />
-          <RowConstraints maxHeight="117.00004043579102" minHeight="10.0" prefHeight="117.00004043579102" vgrow="SOMETIMES" />
-        </rowConstraints>
-         <children>
-            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Birthdate *" textAlignment="CENTER" wrappingWidth="110.08101272583008" />
-            <GridPane GridPane.rowIndex="1">
-              <columnConstraints>
-                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="419.20001220703125" minWidth="10.0" prefWidth="42.5999755859375" />
-                <ColumnConstraints hgrow="SOMETIMES" maxWidth="419.20001220703125" minWidth="10.0" prefWidth="207.4000244140625" />
-                <ColumnConstraints hgrow="SOMETIMES" maxWidth="416.79999999999995" minWidth="10.0" prefWidth="413.5999877929687" />
-              </columnConstraints>
-              <rowConstraints>
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-              </rowConstraints>
+            </VBox>
+
+            <!-- Birthdate -->
+            <VBox spacing="4.0" alignment="CENTER_LEFT">
                <children>
-                  <Text fx:id="error_birthdate" visible="false" fill="#fa1717" strokeType="OUTSIDE" strokeWidth="0.0" text="Minimum of 12 years" GridPane.columnIndex="2" />
-                  <DatePicker fx:id="birthdate_picker" GridPane.columnIndex="1" />
+                  <Label style="-fx-font-weight: bold; -fx-text-fill: #333333; -fx-font-size: 13px;" text="Birth date (DatePicker) *" />
+                  <DatePicker fx:id="birthdate_picker" prefHeight="32.0" maxWidth="1.7976931348623157E308" style="-fx-background-color: #e2e8f0; -fx-font-size: 13px;" promptText="Select your birth date" />
+                  <Text fx:id="error_birthdate" visible="false" fill="#ff3333" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 11px;" text="You must be at least 12 years old." wrappingWidth="380.0" managed="${error_birthdate.visible}" />
                </children>
-            </GridPane>
+            </VBox>
+
+            <!-- Avatar Section matching the Prototype -->
+            <HBox spacing="15.0" alignment="CENTER_LEFT">
+               <children>
+                  <StackPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="74.0" prefWidth="74.0" style="-fx-border-color: #cbd5e1; -fx-border-width: 1px; -fx-border-radius: 8px; -fx-background-radius: 8px; -fx-padding: 1; -fx-background-color: #f1f5f9;">
+                     <children>
+                        <ImageView fx:id="avatar_preview" fitHeight="70.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../resources/default_avatar.png" />
+                           </image>
+                           <clip>
+                              <Rectangle width="70.0" height="70.0" arcWidth="12.0" arcHeight="12.0" />
+                           </clip>
+                        </ImageView>
+                     </children>
+                  </StackPane>
+                  <VBox spacing="5.0" alignment="CENTER_LEFT">
+                     <children>
+                        <Label style="-fx-font-weight: bold; -fx-text-fill: #333333; -fx-font-size: 13px;" text="Avatar" />
+                        <Button onAction="#onSelectAvatarClicked" mnemonicParsing="false" style="-fx-background-color: #ffffff; -fx-text-fill: #334155; -fx-border-color: #cbd5e1; -fx-border-width: 1px; -fx-border-radius: 4px; -fx-background-radius: 4px; -fx-padding: 5 10 5 10; -fx-font-size: 12px; -fx-cursor: hand;" text="Choose Image ✎" />
+                     </children>
+                  </VBox>
+               </children>
+               <VBox.margin>
+                  <Insets bottom="5.0" top="5.0" />
+               </VBox.margin>
+            </HBox>
+
+            <!-- Mandatory Disclaimer from Prototype -->
+            <Text fill="#ff3333" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 12px; -fx-font-weight: bold;" text="Fields with Asterisk (*) are mandatory." textAlignment="CENTER" wrappingWidth="380.0">
+               <VBox.margin>
+                  <Insets top="5.0" />
+               </VBox.margin>
+            </Text>
+
+            <!-- Side-by-side Buttons from Prototype -->
+            <HBox spacing="15.0" alignment="CENTER" maxWidth="1.7976931348623157E308">
+               <children>
+                  <Button fx:id="registerButton" onAction="#onRegisterClicked" mnemonicParsing="false" prefHeight="35.0" prefWidth="180.0" style="-fx-background-color: #4e95d9; -fx-background-radius: 4px; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-cursor: hand;" text="REGISTER" />
+                  <Button onAction="#onLoginClicked" mnemonicParsing="false" prefHeight="35.0" prefWidth="180.0" style="-fx-background-color: #4e95d9; -fx-background-radius: 4px; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-cursor: hand;" text="Already have an account? LOG IN" />
+               </children>
+               <VBox.margin>
+                  <Insets top="5.0" />
+               </VBox.margin>
+            </HBox>
          </children>
-      </GridPane>
-      <GridPane GridPane.rowIndex="5">
-        <columnConstraints>
-          <ColumnConstraints hgrow="SOMETIMES" maxWidth="294.4000244140625" minWidth="10.0" prefWidth="88.79998779296875" />
-          <ColumnConstraints hgrow="SOMETIMES" maxWidth="511.20001220703125" minWidth="10.0" prefWidth="511.20001220703125" />
-        </columnConstraints>
-        <rowConstraints>
-          <RowConstraints maxHeight="72.39999618530274" minHeight="10.0" prefHeight="72.39999618530274" vgrow="SOMETIMES" />
-            <RowConstraints maxHeight="39.60001220703125" minHeight="10.0" prefHeight="16.400003814697257" vgrow="SOMETIMES" />
-        </rowConstraints>
-         <children>
-            <ImageView fitHeight="58.0" fitWidth="87.0" pickOnBounds="true" preserveRatio="true" />
-            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Icon" GridPane.columnIndex="1" />
-            <Text fill="#fa1717" strokeType="OUTSIDE" strokeWidth="0.0" text="Fields with the (*) mark are mandatory  to fill" textAlignment="CENTER" wrappingWidth="303.6385803222656" GridPane.rowIndex="1" />
-         </children>
-      </GridPane>
-      <GridPane GridPane.rowIndex="6">
-        <columnConstraints>
-            <ColumnConstraints hgrow="SOMETIMES" maxWidth="190.4000244140625" minWidth="0.0" prefWidth="18.399993896484375" />
-          <ColumnConstraints hgrow="SOMETIMES" maxWidth="450.0" minWidth="10.0" prefWidth="300.7999633789063" />
-          <ColumnConstraints hgrow="SOMETIMES" maxWidth="420.199951171875" minWidth="10.0" prefWidth="282.40003662109376" />
-        </columnConstraints>
-        <rowConstraints>
-          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-        </rowConstraints>
-         <children>
-            <Button fx:id="registerButton" mnemonicParsing="false" onAction="#onRegisterClicked" prefHeight="26.0" prefWidth="116.0" style="-fx-background-color: #4e95d9; -fx-font-size: 12;" text="REGISTER" textFill="#fcfcfc" GridPane.columnIndex="1" />
-            <Button mnemonicParsing="false" onAction="#onLoginClicked" prefHeight="28.0" prefWidth="259.0" style="-fx-background-color: #0aee30; -fx-font-size: 12;" text="Already have an account? LOG IN" textFill="#fcfcfc" GridPane.columnIndex="2" />
-         </children>
-      </GridPane>
+      </VBox>
    </children>
-</GridPane>
+</StackPane>

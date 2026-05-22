@@ -18,6 +18,10 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
 import java.time.LocalDate;
+import javafx.scene.image.ImageView;
+import javafx.scene.image.Image;
+import javafx.stage.FileChooser;
+import java.io.File;
 
 public class RegisterController implements Initializable {
     @FXML
@@ -42,6 +46,24 @@ public class RegisterController implements Initializable {
     private Text error_password;
     @FXML
     private Text error_birthdate;
+    @FXML
+    private ImageView avatar_preview;
+
+    private String avatarPath = null;
+
+    @FXML
+    private void onSelectAvatarClicked(ActionEvent event) {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Select Avatar Image");
+        fileChooser.getExtensionFilters().addAll(
+            new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.jpeg", "*.gif")
+        );
+        File selectedFile = fileChooser.showOpenDialog(text_user.getScene().getWindow());
+        if (selectedFile != null) {
+            avatarPath = selectedFile.toURI().toString();
+            avatar_preview.setImage(new Image(avatarPath));
+        }
+    }
 
     private void handleButtonAction(ActionEvent event) {
         labelMessage.setText("Hello, this is your first JavaFX project - IPC");
@@ -118,7 +140,7 @@ public class RegisterController implements Initializable {
                 text_user1.getText(),
                 pass,
                 birthdate_picker.getValue(),
-                (String) null
+                avatarPath
             );
             
             if (registered) {
