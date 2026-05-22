@@ -54,7 +54,7 @@
                   <TextField fx:id="text_user" style="-fx-background-color: #9fb0b4;" GridPane.columnIndex="1" />
                </children>
             </GridPane>
-            <Text fill="#fa1717" strokeType="OUTSIDE" strokeWidth="0.0" text="Between 6 and 15 characters.Only letters,numbers,hypen or sub-hyphen" textAlignment="CENTER" wrappingWidth="465.98304176330566" GridPane.rowIndex="2" />
+            <Text fx:id="error_nickname" visible="false" fill="#fa1717" strokeType="OUTSIDE" strokeWidth="0.0" text="Between 6 and 15 characters.Only letters,numbers,hypen or sub-hyphen" textAlignment="CENTER" wrappingWidth="465.98304176330566" GridPane.rowIndex="2" />
          </children>
       </GridPane>
       <GridPane GridPane.rowIndex="2">
@@ -81,7 +81,7 @@
                   <TextField fx:id="text_user1" style="-fx-background-color: #9fb0b4;" GridPane.columnIndex="1" />
                </children>
             </GridPane>
-            <Text fill="#fa1717" strokeType="OUTSIDE" strokeWidth="0.0" text="Invalid Format (Try usuario@dominio)" textAlignment="CENTER" wrappingWidth="269.18299293518066" GridPane.rowIndex="2" />
+            <Text fx:id="error_email" visible="false" fill="#fa1717" strokeType="OUTSIDE" strokeWidth="0.0" text="Invalid Format (Try usuario@dominio)" textAlignment="CENTER" wrappingWidth="269.18299293518066" GridPane.rowIndex="2" />
          </children>
       </GridPane>
       <GridPane GridPane.rowIndex="3">
@@ -105,10 +105,10 @@
                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                </rowConstraints>
                <children>
-                  <PasswordField style="-fx-background-color: #9fb0b4;" GridPane.columnIndex="1" />
+                  <PasswordField fx:id="text_password" style="-fx-background-color: #9fb0b4;" GridPane.columnIndex="1" />
                </children>
             </GridPane>
-            <Text fill="#fa1717" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 12;" text="Between 8 and 20 characters.Must include at least one capital and lower case letter, a number and a symbol" textAlignment="RIGHT" wrappingWidth="597.1829929351807" GridPane.rowIndex="2" />
+            <Text fx:id="error_password" visible="false" fill="#fa1717" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 12;" text="Between 8 and 20 characters.Must include at least one capital and lower case letter, a number and a symbol" textAlignment="RIGHT" wrappingWidth="597.1829929351807" GridPane.rowIndex="2" />
          </children>
       </GridPane>
       <GridPane GridPane.rowIndex="4">
@@ -131,8 +131,8 @@
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <Text fill="#fa1717" strokeType="OUTSIDE" strokeWidth="0.0" text="Minimum of 12 years" GridPane.columnIndex="2" />
-                  <DatePicker GridPane.columnIndex="1" />
+                  <Text fx:id="error_birthdate" visible="false" fill="#fa1717" strokeType="OUTSIDE" strokeWidth="0.0" text="Minimum of 12 years" GridPane.columnIndex="2" />
+                  <DatePicker fx:id="birthdate_picker" GridPane.columnIndex="1" />
                </children>
             </GridPane>
          </children>
@@ -162,7 +162,7 @@
           <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-            <Button mnemonicParsing="false" onAction="#onRegisterClicked" prefHeight="26.0" prefWidth="116.0" style="-fx-background-color: #4e95d9; -fx-font-size: 12;" text="REGISTER" textFill="#fcfcfc" GridPane.columnIndex="1" />
+            <Button fx:id="registerButton" mnemonicParsing="false" onAction="#onRegisterClicked" prefHeight="26.0" prefWidth="116.0" style="-fx-background-color: #4e95d9; -fx-font-size: 12;" text="REGISTER" textFill="#fcfcfc" GridPane.columnIndex="1" />
             <Button mnemonicParsing="false" onAction="#onLoginClicked" prefHeight="28.0" prefWidth="259.0" style="-fx-background-color: #0aee30; -fx-font-size: 12;" text="Already have an account? LOG IN" textFill="#fcfcfc" GridPane.columnIndex="2" />
          </children>
       </GridPane>
