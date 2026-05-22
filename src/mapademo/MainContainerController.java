@@ -12,6 +12,8 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
 import javafx.scene.image.Image;
+import upv.ipc.sportlib.Activity;
+import upv.ipc.sportlib.SportActivityApp;
 
 public class MainContainerController implements Initializable {
 
@@ -117,8 +119,22 @@ public class MainContainerController implements Initializable {
 
     @FXML
     private void logout(ActionEvent event) {
+
+        try {
+
+            SportActivityApp
+                    .getInstance()
+                    .logout();
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+        }
+
         setButtonsDisabled(true);
+
         selectButton(null);
+
         loadView("Login.fxml");
     }
 

@@ -7,6 +7,7 @@ package mapademo;
 import java.net.URL;
 import java.time.Duration;
 import java.time.format.DateTimeFormatter;
+import java.util.Collections;
 import java.util.List;
 import java.util.ResourceBundle;
 
@@ -27,13 +28,12 @@ import javafx.scene.control.TableView;
 
 import upv.ipc.sportlib.Session;
 import upv.ipc.sportlib.SportActivityApp;
-import upv.ipc.sportlib.User;
 
 public class SessionHistoryController implements Initializable {
 
-    // -----------------------------------
-    // LABELS TOTALES
-    // -----------------------------------
+    // =====================================================
+    // TOTAL LABELS
+    // =====================================================
 
     @FXML
     private Label labelTotalTime;
@@ -47,9 +47,9 @@ public class SessionHistoryController implements Initializable {
     @FXML
     private Label labelTotalAnnotations;
 
-    // -----------------------------------
+    // =====================================================
     // TABLE
-    // -----------------------------------
+    // =====================================================
 
     @FXML
     private TableView<Session> tableSessions;
@@ -75,9 +75,9 @@ public class SessionHistoryController implements Initializable {
     @FXML
     private TableColumn<Session, String> colAnnotations;
 
-    // -----------------------------------
+    // =====================================================
     // PAGINATION
-    // -----------------------------------
+    // =====================================================
 
     @FXML
     private Button btnPrevious;
@@ -88,15 +88,25 @@ public class SessionHistoryController implements Initializable {
     @FXML
     private Label pageLabel;
 
-    // -----------------------------------
+    // =====================================================
     // DATA
-    // -----------------------------------
+    // =====================================================
 
     private List<Session> sessions;
 
-    private final int PAGE_SIZE = 10;
+    private static final int PAGE_SIZE = 10;
 
     private int currentPage = 0;
+
+    private final DateTimeFormatter dateFormatter =
+            DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+    private final DateTimeFormatter timeFormatter =
+            DateTimeFormatter.ofPattern("HH:mm");
+
+    // =====================================================
+    // INITIALIZE
+    // =====================================================
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -110,99 +120,112 @@ public class SessionHistoryController implements Initializable {
         updateTable();
     }
 
-    // -----------------------------------
-    // CONFIG TABLE
-    // -----------------------------------
+    // =====================================================
+    // CONFIGURE TABLE
+    // =====================================================
 
     private void configureTable() {
 
-        DateTimeFormatter dateFormatter =
-                DateTimeFormatter.ofPattern("dd/MM/yyyy");
-
-        DateTimeFormatter timeFormatter =
-                DateTimeFormatter.ofPattern("HH:mm");
-
-        colDate.setCellValueFactory(data ->
+        colDate.setCellValueFactory(cellData ->
                 new SimpleStringProperty(
-                        data.getValue()
+                        cellData.getValue()
                                 .getStartTime()
                                 .toLocalDate()
                                 .format(dateFormatter)
                 )
         );
 
-        colStart.setCellValueFactory(data ->
+        colStart.setCellValueFactory(cellData ->
                 new SimpleStringProperty(
-                        data.getValue()
+                        cellData.getValue()
                                 .getStartTime()
                                 .toLocalTime()
                                 .format(timeFormatter)
                 )
         );
 
-        colEnd.setCellValueFactory(data ->
+        colEnd.setCellValueFactory(cellData ->
                 new SimpleStringProperty(
-                        data.getValue()
+                        cellData.getValue()
                                 .getEndTime()
                                 .toLocalTime()
                                 .format(timeFormatter)
                 )
         );
 
-        colDuration.setCellValueFactory(data ->
+        colDuration.setCellValueFactory(cellData ->
                 new SimpleStringProperty(
-                        formatDuration(data.getValue().getDuration())
+                        formatDuration(
+                                cellData.getValue()
+                                        .getDuration()
+                        )
                 )
         );
 
-        colImported.setCellValueFactory(data ->
+        colImported.setCellValueFactory(cellData ->
                 new SimpleStringProperty(
                         String.valueOf(
-                                data.getValue()
+                                cellData.getValue()
                                         .getImportedActivities()
                         )
                 )
         );
 
-        colViewed.setCellValueFactory(data ->
+        colViewed.setCellValueFactory(cellData ->
                 new SimpleStringProperty(
                         String.valueOf(
-                                data.getValue()
+                                cellData.getValue()
                                         .getViewedActivities()
                         )
                 )
         );
 
-        colAnnotations.setCellValueFactory(data ->
+        colAnnotations.setCellValueFactory(cellData ->
                 new SimpleStringProperty(
                         String.valueOf(
-                                data.getValue()
+                                cellData.getValue()
                                         .getAnnotationsCreated()
                         )
                 )
         );
+
+        // Placeholder
+        Label placeholder =
+                new Label("No session history available yet.");
+
+        tableSessions.setPlaceholder(placeholder);
     }
 
-    // -----------------------------------
+    // =====================================================
     // LOAD SESSIONS
-    // -----------------------------------
+    // =====================================================
 
     private void loadSessions() {
 
-        User user =
-                SportActivityApp
-                        .getInstance()
-                        .getCurrentUser();
+        try {
 
-        sessions =
-                SportActivityApp
-                        .getInstance()
-                        .getSessionsByUser(user);
+            SportActivityApp app =
+                    SportActivityApp.getInstance();
+
+            sessions =
+                    app.getSessionsByUser(
+                            app.getCurrentUser()
+                    );
+
+            // Orden descendente
+            Collections.reverse(sessions);
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+            sessions = FXCollections.observableArrayList();
+        }
     }
 
-    // -----------------------------------
+    // =====================================================
     // LOAD TOTALS
-    // -----------------------------------
+    // =====================================================
 
     private void loadTotals() {
 
@@ -217,7 +240,9 @@ public class SessionHistoryController implements Initializable {
         for (Session s : sessions) {
 
             totalDuration =
-                    totalDuration.plus(s.getDuration());
+                    totalDuration.plus(
+                            s.getDuration()
+                    );
 
             totalImported +=
                     s.getImportedActivities();
@@ -246,29 +271,50 @@ public class SessionHistoryController implements Initializable {
         );
     }
 
-    // -----------------------------------
+    // =====================================================
     // UPDATE TABLE
-    // -----------------------------------
+    // =====================================================
 
     private void updateTable() {
 
-        int from =
+        if (sessions == null || sessions.isEmpty()) {
+
+            tableSessions.setItems(
+                    FXCollections.observableArrayList()
+            );
+
+            pageLabel.setText("Page 0 of 0");
+
+            btnPrevious.setDisable(true);
+
+            btnNext.setDisable(true);
+
+            return;
+        }
+
+        int fromIndex =
                 currentPage * PAGE_SIZE;
 
-        int to =
-                Math.min(from + PAGE_SIZE,
-                        sessions.size());
+        int toIndex =
+                Math.min(
+                        fromIndex + PAGE_SIZE,
+                        sessions.size()
+                );
 
         ObservableList<Session> pageData =
                 FXCollections.observableArrayList(
-                        sessions.subList(from, to)
+                        sessions.subList(
+                                fromIndex,
+                                toIndex
+                        )
                 );
 
         tableSessions.setItems(pageData);
 
         int totalPages =
                 (int) Math.ceil(
-                        (double) sessions.size() / PAGE_SIZE
+                        (double) sessions.size()
+                                / PAGE_SIZE
                 );
 
         pageLabel.setText(
@@ -278,16 +324,18 @@ public class SessionHistoryController implements Initializable {
                         + totalPages
         );
 
-        btnPrevious.setDisable(currentPage == 0);
+        btnPrevious.setDisable(
+                currentPage == 0
+        );
 
         btnNext.setDisable(
                 currentPage >= totalPages - 1
         );
     }
 
-    // -----------------------------------
+    // =====================================================
     // PREVIOUS PAGE
-    // -----------------------------------
+    // =====================================================
 
     @FXML
     private void handlePrevious(ActionEvent event) {
@@ -300,16 +348,17 @@ public class SessionHistoryController implements Initializable {
         }
     }
 
-    // -----------------------------------
+    // =====================================================
     // NEXT PAGE
-    // -----------------------------------
+    // =====================================================
 
     @FXML
     private void handleNext(ActionEvent event) {
 
         int totalPages =
                 (int) Math.ceil(
-                        (double) sessions.size() / PAGE_SIZE
+                        (double) sessions.size()
+                                / PAGE_SIZE
                 );
 
         if (currentPage < totalPages - 1) {
@@ -320,16 +369,20 @@ public class SessionHistoryController implements Initializable {
         }
     }
 
-    // -----------------------------------
+    // =====================================================
     // FORMAT DURATION
-    // -----------------------------------
+    // =====================================================
 
     private String formatDuration(Duration d) {
+
+        if (d == null) {
+            return "00h 00m";
+        }
 
         long hours = d.toHours();
 
         long minutes =
-                d.toMinutesPart();
+                d.toMinutes() % 60;
 
         return String.format(
                 "%02dh %02dm",
