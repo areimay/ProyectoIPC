@@ -14,7 +14,7 @@ public class MapaDemoApp extends Application {
         Parent root = FXMLLoader.load(getClass().getResource("MainContainer.fxml"));
         stage.getIcons().add(new Image(getClass().getResourceAsStream("/resources/logo.png")));
         Scene scene = new Scene(root);
-        stage.setTitle("Demo mapas - IPC");
+        stage.setTitle("Sport stats - IPC Project");
         stage.setScene(scene);
         stage.show();
     }
