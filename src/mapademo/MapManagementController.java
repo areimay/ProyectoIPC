@@ -16,6 +16,18 @@ import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.stage.Stage;
 import javafx.scene.Node;
+import javafx.scene.control.ListView;
+import javafx.scene.control.ListCell;
+import javafx.scene.layout.HBox;
+import javafx.geometry.Pos;
+import java.io.File;
+import javafx.beans.property.ObjectProperty;
+import javafx.beans.property.SimpleObjectProperty;
+import javafx.beans.binding.Bindings;
+import javafx.event.ActionEvent;
+import javafx.stage.FileChooser;
+import upv.ipc.sportlib.MapRegion;
+import upv.ipc.sportlib.SportActivityApp;
 
 public class MapManagementController implements Initializable {
 
@@ -32,7 +44,7 @@ public class MapManagementController implements Initializable {
     @FXML
     private GridPane row3Grid;
     @FXML
-    private GridPane row6Grid;
+    private ListView<MapRegion> mapListView;
     @FXML
     private TextField textMapName;
     @FXML
@@ -68,6 +80,8 @@ public class MapManagementController implements Initializable {
     @FXML
     private Label labelErrorCoords2;
     @FXML
+    private Label labelErrorMapName;
+    @FXML
     private Label labelMyMaps;
     @FXML
     private Label labelMinLatSouth;
@@ -77,6 +91,8 @@ public class MapManagementController implements Initializable {
     private Label labelMinLonWest;
     @FXML
     private Label labelMinLonEast;
+
+    private ObjectProperty<File> selectedMapFile = new SimpleObjectProperty<>();
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -89,6 +105,91 @@ public class MapManagementController implements Initializable {
                 }
             });
         }
+        
+        labelErrorCoords1.visibleProperty().bind(Bindings.createBooleanBinding(this::hasInvalidCoordinate, textMinLatSouth.textProperty(), textMinLatNorth.textProperty(), textMinLonWest.textProperty(), textMinLonEast.textProperty()));
+        labelErrorCoords2.visibleProperty().bind(labelErrorCoords1.visibleProperty());
+        
+        labelErrorMapName.visibleProperty().bind(Bindings.createBooleanBinding(() -> {
+            return selectedMapFile.get() != null && textMapName.getText().trim().isEmpty();
+        }, selectedMapFile, textMapName.textProperty()));
+        
+        buttonSaveMap.disableProperty().bind(Bindings.createBooleanBinding(() -> {
+            return selectedMapFile.get() == null || hasInvalidCoordinate() || hasEmptyCoordinate() || textMapName.getText().trim().isEmpty();
+        }, textMinLatSouth.textProperty(), textMinLatNorth.textProperty(), textMinLonWest.textProperty(), textMinLonEast.textProperty(), textMapName.textProperty(), selectedMapFile));
+
+        mapListView.setCellFactory(lv -> new ListCell<MapRegion>() {
+            @Override
+            protected void updateItem(MapRegion map, boolean empty) {
+                super.updateItem(map, empty);
+                if (empty || map == null) {
+                    setText(null);
+                    setGraphic(null);
+                } else {
+                    HBox hbox = new HBox();
+                    hbox.setAlignment(Pos.CENTER_RIGHT);
+                    hbox.setSpacing(15.0);
+                    
+                    double sizeMB = 0;
+                    if (map.getImagePath() != null) {
+                        try {
+                            sizeMB = new File(map.getImagePath()).length() / 1048576.0;
+                        } catch (Exception e) {
+                            // ignore, sizeMB remains 0
+                        }
+                    }
+                    String formattedSize = String.format("%.1f", sizeMB);
+                    Label nameLabel = new Label((map.getName() != null ? map.getName() : "Unknown") + " (" + formattedSize + "MB)");
+                    nameLabel.setStyle("-fx-font-size: 16.0; -fx-background-color: #f2f2f2; -fx-border-color: black; -fx-padding: 0 5 0 0;");
+                    nameLabel.setMaxWidth(Double.MAX_VALUE);
+                    nameLabel.setAlignment(Pos.CENTER_RIGHT);
+                    HBox.setHgrow(nameLabel, javafx.scene.layout.Priority.ALWAYS);
+                    
+                    javafx.scene.control.Button deleteBtn = new javafx.scene.control.Button("Delete");
+                    deleteBtn.setStyle("-fx-font-size: 16.0; -fx-text-fill: #fa0606; -fx-background-color: #f2f2f2; -fx-border-color: black;");
+                    deleteBtn.setOnAction(e -> {
+                        SportActivityApp.getInstance().removeMapRegion(map);
+                        loadMaps();
+                    });
+                    
+                    hbox.getChildren().addAll(nameLabel, deleteBtn);
+                    setGraphic(hbox);
+                }
+            }
+        });
+
+        loadMaps();
+    }
+
+    private boolean isInvalid(String text) {
+        if (text == null || text.trim().isEmpty()) return false;
+        try {
+            Double.parseDouble(text.trim());
+            return false;
+        } catch (NumberFormatException e) {
+            return true;
+        }
+    }
+    
+    private boolean hasInvalidCoordinate() {
+        return isInvalid(textMinLatSouth.getText()) || 
+               isInvalid(textMinLatNorth.getText()) || 
+               isInvalid(textMinLonWest.getText()) || 
+               isInvalid(textMinLonEast.getText());
+    }
+
+    private boolean hasEmptyCoordinate() {
+        return isEmpty(textMinLatSouth.getText()) || 
+               isEmpty(textMinLatNorth.getText()) || 
+               isEmpty(textMinLonWest.getText()) || 
+               isEmpty(textMinLonEast.getText());
+    }
+    
+    private boolean isEmpty(String text) {
+        return text == null || text.trim().isEmpty();
+    }
+
+    private void loadMaps() {
+        mapListView.getItems().setAll(SportActivityApp.getInstance().getMapRegions());
     }
 
     private void setupWindowListeners(javafx.scene.Scene scene) {
@@ -205,26 +306,9 @@ public class MapManagementController implements Initializable {
 
             GridPane.setMargin(labelMyMaps, new Insets(0, 0, 0, 150.0));
 
-            row6Grid.setMaxWidth(730.0);
-            GridPane.setHalignment(row6Grid, HPos.RIGHT);
-            GridPane.setMargin(row6Grid, new Insets(0, 250.0, 0, 0));
-
-            ColumnConstraints col6_0 = new ColumnConstraints();
-            col6_0.setHgrow(Priority.NEVER);
-            col6_0.setPrefWidth(572.5);
-            col6_0.setMaxWidth(572.5);
-
-            ColumnConstraints col6_1 = new ColumnConstraints();
-            col6_1.setHgrow(Priority.NEVER);
-            col6_1.setPrefWidth(73.5);
-            col6_1.setMaxWidth(73.5);
-
-            ColumnConstraints col6_2 = new ColumnConstraints();
-            col6_2.setHgrow(Priority.NEVER);
-            col6_2.setPrefWidth(84.0);
-            col6_2.setMaxWidth(84.0);
-
-            row6Grid.getColumnConstraints().setAll(col6_0, col6_1, col6_2);
+            mapListView.setMaxWidth(730.0);
+            GridPane.setHalignment(mapListView, HPos.RIGHT);
+            GridPane.setMargin(mapListView, new Insets(0, 250.0, 0, 0));
         } else {
             rootPane.setMaxWidth(600.0);
             rootPane.setMaxHeight(400.0);
@@ -313,25 +397,60 @@ public class MapManagementController implements Initializable {
 
             GridPane.setMargin(labelMyMaps, Insets.EMPTY);
 
-            row6Grid.setMaxWidth(Double.MAX_VALUE);
-            GridPane.setHalignment(row6Grid, HPos.RIGHT);
-            GridPane.setMargin(row6Grid, Insets.EMPTY);
+            mapListView.setMaxWidth(Double.MAX_VALUE);
+            GridPane.setHalignment(mapListView, HPos.RIGHT);
+            GridPane.setMargin(mapListView, Insets.EMPTY);
+        }
+    }
 
-            ColumnConstraints col6_0 = new ColumnConstraints();
-            col6_0.setHgrow(Priority.ALWAYS);
-            col6_0.setMaxWidth(Double.MAX_VALUE);
+    @FXML
+    private void handleSelectFile(ActionEvent event) {
+        FileChooser fileChooser = new FileChooser();
+        File file = fileChooser.showOpenDialog(rootPane.getScene().getWindow());
+        if (file != null) {
+            if (file.getName().toLowerCase().endsWith(".jpg") || file.getName().toLowerCase().endsWith(".jpeg")) {
+                selectedMapFile.set(file);
+                labelSelectJPG.setText(file.getName());
+                labelErrorJPG.setVisible(false);
+            } else {
+                selectedMapFile.set(null);
+                labelErrorJPG.setVisible(true);
+                labelSelectJPG.setText("Select a JPG file for the map");
+            }
+        }
+    }
 
-            ColumnConstraints col6_1 = new ColumnConstraints();
-            col6_1.setHgrow(Priority.NEVER);
-            col6_1.setPrefWidth(70.0);
-            col6_1.setMaxWidth(70.0);
-
-            ColumnConstraints col6_2 = new ColumnConstraints();
-            col6_2.setHgrow(Priority.NEVER);
-            col6_2.setPrefWidth(50.0);
-            col6_2.setMaxWidth(50.0);
-
-            row6Grid.getColumnConstraints().setAll(col6_0, col6_1, col6_2);
+    @FXML
+    private void handleSaveMap(ActionEvent event) {
+        try {
+            MapRegion addedMap = SportActivityApp.getInstance().addMapRegion(
+                textMapName.getText().trim(),
+                selectedMapFile.get(),
+                Double.parseDouble(textMinLatSouth.getText().trim()),
+                Double.parseDouble(textMinLatNorth.getText().trim()),
+                Double.parseDouble(textMinLonWest.getText().trim()),
+                Double.parseDouble(textMinLonEast.getText().trim())
+            );
+            
+            if (addedMap != null) {
+                labelLoaded.setText("Map succesfully loaded");
+                labelLoaded.setTextFill(javafx.scene.paint.Color.web("#0aee30"));
+                labelLoaded.setVisible(true);
+                textMapName.clear();
+                textMinLatSouth.clear();
+                textMinLatNorth.clear();
+                textMinLonWest.clear();
+                textMinLonEast.clear();
+                selectedMapFile.set(null);
+                labelSelectJPG.setText("Select a JPG file for the map");
+                loadMaps();
+            } else {
+                labelLoaded.setText("Error: Invalid bounds or duplicate name");
+                labelLoaded.setTextFill(javafx.scene.paint.Color.RED);
+                labelLoaded.setVisible(true);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 }
