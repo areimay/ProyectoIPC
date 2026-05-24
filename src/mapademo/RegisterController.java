@@ -22,6 +22,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.image.Image;
 import javafx.stage.FileChooser;
 import java.io.File;
+import javafx.scene.control.Alert;
 
 public class RegisterController implements Initializable {
     @FXML
@@ -52,7 +53,7 @@ public class RegisterController implements Initializable {
     private String avatarPath = null;
 
     @FXML
-    private void onSelectAvatarClicked(ActionEvent event) {
+    private void onSelectAvatarClicked() {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Select Avatar Image");
         fileChooser.getExtensionFilters().addAll(
@@ -60,8 +61,8 @@ public class RegisterController implements Initializable {
         );
         File selectedFile = fileChooser.showOpenDialog(text_user.getScene().getWindow());
         if (selectedFile != null) {
-            avatarPath = selectedFile.toURI().toString();
-            avatar_preview.setImage(new Image(avatarPath));
+            avatarPath = selectedFile.getAbsolutePath();
+            avatar_preview.setImage(new Image(selectedFile.toURI().toString()));
         }
     }
 
@@ -149,9 +150,27 @@ public class RegisterController implements Initializable {
                     MainContainerController.getInstance().setButtonsDisabled(false);
                     MainContainerController.getInstance().updateAvatar();
                     MainContainerController.getInstance().loadViewCurrentActivity();
+                } else {
+                    Alert alert = new Alert(Alert.AlertType.ERROR);
+                    alert.setTitle("Error");
+                    alert.setHeaderText("Login Failed");
+                    alert.setContentText("Could not log in after registration.");
+                    alert.showAndWait();
                 }
+            } else {
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setTitle("Error");
+                alert.setHeaderText("Registration Failed");
+                alert.setContentText("Username might already be taken or an internal error occurred.");
+                alert.showAndWait();
             }
         } catch (Exception e) {
+            e.printStackTrace();
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("Registration Error");
+            alert.setContentText("An unexpected error occurred: " + e.getMessage());
+            alert.showAndWait();
         }
     }
 }
