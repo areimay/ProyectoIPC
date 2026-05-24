@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.DatePicker?>
-<?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
@@ -44,17 +45,23 @@
             <GridPane GridPane.columnIndex="1">
               <columnConstraints>
                 <ColumnConstraints hgrow="SOMETIMES" maxWidth="361.5999755859375" minWidth="10.0" prefWidth="24.80000000000001" />
-                <ColumnConstraints hgrow="SOMETIMES" maxWidth="433.4000244140625" minWidth="10.0" prefWidth="433.4000244140625" />
-                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="431.20001220703125" minWidth="10.0" prefWidth="156.5999755859375" />
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="433.4000244140625" minWidth="10.0" prefWidth="221.80001220703124" />
+                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="431.20001220703125" minWidth="10.0" prefWidth="274.59998779296876" />
               </columnConstraints>
               <rowConstraints>
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <TextField fx:id="text_nickname" editable="false" mouseTransparent="true" style="-fx-background-color: #9fb0b4; -fx-text-fill: #555555;" GridPane.columnIndex="1" />
+                  <TextField fx:id="text_nickname" editable="false" mouseTransparent="true" style="-fx-background-color: #9fb0b4; -fx-text-fill: #555555;" GridPane.columnIndex="1">
+                     <GridPane.margin>
+                        <Insets left="5.0" />
+                     </GridPane.margin></TextField>
                </children>
             </GridPane>
-            <Text strokeType="OUTSIDE" strokeWidth="0.0" text=" Nickname :  (Locked)" textAlignment="CENTER" wrappingWidth="105.78096008300781" />
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text=" Nickname: (Locked)" textAlignment="CENTER" wrappingWidth="107.38093566894531">
+               <GridPane.margin>
+                  <Insets left="10.0" />
+               </GridPane.margin></Text>
          </children>
       </GridPane>
       <GridPane GridPane.rowIndex="3">
@@ -70,18 +77,24 @@
             <GridPane GridPane.columnIndex="1">
                <columnConstraints>
                   <ColumnConstraints hgrow="SOMETIMES" maxWidth="361.5999755859375" minWidth="10.0" prefWidth="24.80000000000001" />
-                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="433.4000244140625" minWidth="10.0" prefWidth="433.4000244140625" />
-                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="431.20001220703125" minWidth="10.0" prefWidth="156.5999755859375" />
+                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="433.4000244140625" minWidth="10.0" prefWidth="220.00003967285156" />
+                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="431.20001220703125" minWidth="10.0" prefWidth="274.39996032714845" />
                </columnConstraints>
                <rowConstraints>
                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                </rowConstraints>
                <children>
-                  <TextField fx:id="text_email" prefHeight="26.0" prefWidth="395.0" style="-fx-background-color: #9fb0b4;" GridPane.columnIndex="1" />
+                  <TextField fx:id="text_email" prefHeight="26.0" prefWidth="395.0" style="-fx-background-color: #9fb0b4;" GridPane.columnIndex="1">
+                     <GridPane.margin>
+                        <Insets left="5.0" />
+                     </GridPane.margin></TextField>
                </children>
             </GridPane>
-            <Text fx:id="error_email" visible="false" fill="#fa1717" strokeType="OUTSIDE" strokeWidth="0.0" text="Error: Email invalid (example@domain.com)" textAlignment="CENTER" wrappingWidth="269.18299293518066" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-            <Text strokeType="OUTSIDE" strokeWidth="0.0" text=" Email:" textAlignment="CENTER" wrappingWidth="80.1809549331665" />
+            <Text fx:id="error_email" fill="#fa1717" strokeType="OUTSIDE" strokeWidth="0.0" text="Error: Email invalid (example@domain.com)" textAlignment="CENTER" visible="false" wrappingWidth="269.18299293518066" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text=" Email:" textAlignment="CENTER" wrappingWidth="80.1809549331665">
+               <GridPane.margin>
+                  <Insets left="60.0" />
+               </GridPane.margin></Text>
          </children>
       </GridPane>
       <GridPane GridPane.rowIndex="6">
@@ -103,11 +116,17 @@
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <Text fx:id="error_birthdate" visible="false" fill="#fa1717" strokeType="OUTSIDE" strokeWidth="0.0" text="Error: User must be older than 12 years" GridPane.columnIndex="2" />
-                  <DatePicker fx:id="birthdate_picker" GridPane.columnIndex="1" />
+                  <Text fx:id="error_birthdate" fill="#fa1717" strokeType="OUTSIDE" strokeWidth="0.0" text="Error: User must be older than 12 years" visible="false" GridPane.columnIndex="2">
+                     <GridPane.margin>
+                        <Insets right="20.0" />
+                     </GridPane.margin></Text>
+                  <DatePicker fx:id="birthdate_picker" prefHeight="26.0" prefWidth="185.0" GridPane.columnIndex="1" />
                </children>
             </GridPane>
-            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Birthdate *" textAlignment="CENTER" wrappingWidth="110.08101272583008" />
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Birthdate*" textAlignment="CENTER" wrappingWidth="110.08101272583008">
+               <GridPane.margin>
+                  <Insets left="40.0" />
+               </GridPane.margin></Text>
          </children>
       </GridPane>
       <GridPane GridPane.rowIndex="7">
@@ -120,14 +139,23 @@
           <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-            <Button fx:id="saveButton" mnemonicParsing="false" onAction="#onSaveClicked" prefHeight="26.0" prefWidth="116.0" style="-fx-background-color: #4e95d9; -fx-font-size: 12;" text="SAVE" textFill="#fcfcfc" GridPane.columnIndex="1" />
-            <Button mnemonicParsing="false" onAction="#onCancelClicked" prefHeight="28.0" prefWidth="259.0" style="-fx-background-color: #fa1717; -fx-font-size: 12;" text="CANCEL" textFill="WHITE" GridPane.columnIndex="2" />
+            <Button fx:id="saveButton" mnemonicParsing="false" onAction="#onSaveClicked" prefHeight="26.0" prefWidth="55.0" style="-fx-background-color: #4e95d9; -fx-font-size: 12;" text="SAVE" textFill="#fcfcfc" GridPane.columnIndex="2">
+               <GridPane.margin>
+                  <Insets bottom="10.0" />
+               </GridPane.margin></Button>
+            <Button mnemonicParsing="false" onAction="#onCancelClicked" prefHeight="28.0" prefWidth="64.0" style="-fx-background-color: #fa1717; -fx-font-size: 12;" text="CANCEL" textFill="WHITE" GridPane.columnIndex="1">
+               <opaqueInsets>
+                  <Insets />
+               </opaqueInsets>
+               <GridPane.margin>
+                  <Insets bottom="10.0" left="230.0" />
+               </GridPane.margin></Button>
          </children>
       </GridPane>
       <HBox alignment="CENTER" spacing="20.0" GridPane.rowIndex="1">
          <children>
-            <ImageView fx:id="avatar_image" fitHeight="58.0" fitWidth="87.0" pickOnBounds="true" preserveRatio="true" onMouseClicked="#onSelectAvatarClicked" />
-            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Change Avatar" onMouseClicked="#onSelectAvatarClicked" />
+            <ImageView fx:id="avatar_image" fitHeight="58.0" fitWidth="87.0" onMouseClicked="#onSelectAvatarClicked" pickOnBounds="true" preserveRatio="true" />
+            <Text onMouseClicked="#onSelectAvatarClicked" strokeType="OUTSIDE" strokeWidth="0.0" text="Change Avatar" />
          </children>
       </HBox>
       <GridPane GridPane.rowIndex="4">
@@ -143,18 +171,21 @@
             <GridPane GridPane.columnIndex="1">
                <columnConstraints>
                   <ColumnConstraints hgrow="SOMETIMES" maxWidth="361.5999755859375" minWidth="10.0" prefWidth="24.80000000000001" />
-                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="433.4000244140625" minWidth="10.0" prefWidth="433.4000244140625" />
-                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="431.20001220703125" minWidth="10.0" prefWidth="156.5999755859375" />
+                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="433.4000244140625" minWidth="10.0" prefWidth="176.8000274658203" />
+                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="431.20001220703125" minWidth="10.0" prefWidth="317.5999725341797" />
                </columnConstraints>
                <rowConstraints>
                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                </rowConstraints>
                <children>
-                  <PasswordField fx:id="text_password" prefHeight="26.0" prefWidth="395.0" style="-fx-background-color: #9fb0b4;" GridPane.columnIndex="1" />
+                  <PasswordField fx:id="text_password" prefHeight="26.0" prefWidth="226.0" style="-fx-background-color: #9fb0b4;" GridPane.columnIndex="1">
+                     <GridPane.margin>
+                        <Insets left="5.0" />
+                     </GridPane.margin></PasswordField>
                </children>
             </GridPane>
-            <Text fx:id="error_password" visible="false" fill="#fa1717" strokeType="OUTSIDE" strokeWidth="0.0" text="Error: (8-20 chars, 1 upper, 1 lower, 1 digit, 1 symbol)" textAlignment="CENTER" wrappingWidth="316.3830051422119" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Password: ​(Leave blank to keep current)" textAlignment="CENTER" wrappingWidth="80.1809549331665" />
+            <Text fx:id="error_password" fill="#fa1717" strokeType="OUTSIDE" strokeWidth="0.0" text="Error: (8-20 chars, 1 upper, 1 lower, 1 digit, 1 symbol)" textAlignment="CENTER" visible="false" wrappingWidth="316.3830051422119" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Password:​(Leave blank to keep current)" textAlignment="CENTER" wrappingWidth="117.7810525894165" />
          </children>
       </GridPane>
       <GridPane GridPane.rowIndex="5">
@@ -170,18 +201,24 @@
             <GridPane GridPane.columnIndex="1">
                <columnConstraints>
                   <ColumnConstraints hgrow="SOMETIMES" maxWidth="361.5999755859375" minWidth="10.0" prefWidth="24.80000000000001" />
-                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="433.4000244140625" minWidth="10.0" prefWidth="433.4000244140625" />
-                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="431.20001220703125" minWidth="10.0" prefWidth="156.5999755859375" />
+                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="433.4000244140625" minWidth="10.0" prefWidth="176.00003967285156" />
+                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="431.20001220703125" minWidth="10.0" prefWidth="318.39996032714845" />
                </columnConstraints>
                <rowConstraints>
                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                </rowConstraints>
                <children>
-                  <PasswordField fx:id="text_confirm_password" prefHeight="26.0" prefWidth="395.0" style="-fx-background-color: #9fb0b4;" GridPane.columnIndex="1" />
+                  <PasswordField fx:id="text_confirm_password" prefHeight="26.0" prefWidth="288.0" style="-fx-background-color: #9fb0b4;" GridPane.columnIndex="1">
+                     <GridPane.margin>
+                        <Insets left="5.0" />
+                     </GridPane.margin></PasswordField>
                </children>
             </GridPane>
-            <Text fx:id="error_confirm" visible="false" fill="#fa1717" strokeType="OUTSIDE" strokeWidth="0.0" text="Error: Passwords don’t match" wrappingWidth="316.3830051422119" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-            <Text strokeType="OUTSIDE" strokeWidth="0.0" text=" Confirm Password: ​" textAlignment="CENTER" wrappingWidth="85.780930519104" />
+            <Text fx:id="error_confirm" fill="#fa1717" strokeType="OUTSIDE" strokeWidth="0.0" text="Error: Passwords don’t match" visible="false" wrappingWidth="316.3830051422119" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text=" Confirm Password: ​" textAlignment="CENTER" wrappingWidth="108.18092346191406">
+               <GridPane.margin>
+                  <Insets left="15.0" />
+               </GridPane.margin></Text>
          </children>
       </GridPane>
    </children>
