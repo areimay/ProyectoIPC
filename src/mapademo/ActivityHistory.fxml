@@ -17,6 +17,22 @@
             <Insets bottom="10.0" />
          </VBox.margin>
       </Label>
+      <javafx.scene.layout.HBox spacing="30.0" alignment="CENTER_LEFT" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 5; -fx-border-color: #dcdcdc; -fx-border-radius: 5;">
+         <children>
+            <VBox>
+               <Label text="Current Month Totals" style="-fx-font-weight: bold; -fx-font-size: 14;" />
+               <Label fx:id="lblMonthTotals" text="(Calculating...)" style="-fx-text-fill: #666666;" />
+            </VBox>
+            <VBox>
+               <Label text="Distance:" style="-fx-font-weight: bold;" />
+               <Label fx:id="lblTotalDistance" text="0 km" style="-fx-font-size: 18;" />
+            </VBox>
+            <VBox>
+               <Label text="Duration:" style="-fx-font-weight: bold;" />
+               <Label fx:id="lblTotalDuration" text="0h 0m" style="-fx-font-size: 18;" />
+            </VBox>
+         </children>
+      </javafx.scene.layout.HBox>
       <TableView fx:id="activitiesTable" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
         <columns>
           <TableColumn fx:id="colName" prefWidth="150.0" text="Name" />
