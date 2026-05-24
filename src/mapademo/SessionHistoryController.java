@@ -7,6 +7,7 @@ package mapademo;
 import java.net.URL;
 import java.time.Duration;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.ResourceBundle;
@@ -28,6 +29,7 @@ import javafx.scene.control.TableView;
 
 import upv.ipc.sportlib.Session;
 import upv.ipc.sportlib.SportActivityApp;
+import upv.ipc.sportlib.User;
 
 public class SessionHistoryController implements Initializable {
 
@@ -79,11 +81,9 @@ public class SessionHistoryController implements Initializable {
     // PAGINATION
     // =====================================================
 
-    @FXML
-    private Button btnPrevious;
+    
 
-    @FXML
-    private Button btnNext;
+    
 
     @FXML
     private Label pageLabel;
@@ -127,13 +127,14 @@ public class SessionHistoryController implements Initializable {
     private void configureTable() {
 
         colDate.setCellValueFactory(cellData ->
-                new SimpleStringProperty(
-                        cellData.getValue()
-                                .getStartTime()
-                                .toLocalDate()
-                                .format(dateFormatter)
-                )
-        );
+            new SimpleStringProperty(
+                    cellData.getValue()
+                            .getStartTime()
+                            .toLocalDate()
+                            .format(dateFormatter)
+            )
+    );
+            
 
         colStart.setCellValueFactory(cellData ->
                 new SimpleStringProperty(
@@ -207,10 +208,15 @@ public class SessionHistoryController implements Initializable {
             SportActivityApp app =
                     SportActivityApp.getInstance();
 
-            sessions =
-                    app.getSessionsByUser(
-                            app.getCurrentUser()
-                    );
+            User user = SportActivityApp.getInstance().getCurrentUser();
+
+            if (user == null) {
+                user = MainContainerController.getLastUser();
+            }
+
+            sessions = FXCollections.observableArrayList(
+                app.getSessionsByUser(user)
+            );
 
             // Orden descendente
             Collections.reverse(sessions);
@@ -219,7 +225,7 @@ public class SessionHistoryController implements Initializable {
 
             e.printStackTrace();
 
-            sessions = FXCollections.observableArrayList();
+            sessions = new ArrayList<>();
         }
     }
 
@@ -285,9 +291,7 @@ public class SessionHistoryController implements Initializable {
 
             pageLabel.setText("Page 0 of 0");
 
-            btnPrevious.setDisable(true);
-
-            btnNext.setDisable(true);
+            
 
             return;
         }
@@ -324,13 +328,8 @@ public class SessionHistoryController implements Initializable {
                         + totalPages
         );
 
-        btnPrevious.setDisable(
-                currentPage == 0
-        );
-
-        btnNext.setDisable(
-                currentPage >= totalPages - 1
-        );
+       
+       
     }
 
     // =====================================================
@@ -375,19 +374,15 @@ public class SessionHistoryController implements Initializable {
 
     private String formatDuration(Duration d) {
 
-        if (d == null) {
-            return "00h 00m";
-        }
+            if (d == null) return "00h 00m 00s";
 
-        long hours = d.toHours();
+            long h = d.toHours();
+            long m = d.toMinutes() % 60;
+            long s = d.getSeconds() % 60;
 
-        long minutes =
-                d.toMinutes() % 60;
-
-        return String.format(
-                "%02dh %02dm",
-                hours,
-                minutes
+            return String.format(
+                "%02dh %02dm %02ds",
+                h, m, s
         );
     }
 }

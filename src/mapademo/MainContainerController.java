@@ -14,6 +14,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.image.Image;
 import upv.ipc.sportlib.Activity;
 import upv.ipc.sportlib.SportActivityApp;
+import upv.ipc.sportlib.User;
 
 public class MainContainerController implements Initializable {
 
@@ -37,7 +38,8 @@ public class MainContainerController implements Initializable {
     private Button btnCurrent;
     @FXML
     private Button btnLogout;
-
+    private static User lastUser;
+    
     public static MainContainerController getInstance() {
         return instance;
     }
@@ -125,19 +127,23 @@ public class MainContainerController implements Initializable {
     private void loadViewCurrentActivity(ActionEvent event) {
         loadViewCurrentActivity();
     }
-
+    public static User getLastUser() {
+        return lastUser;
+    }
     @FXML
     private void logout(ActionEvent event) {
 
         try {
 
-            SportActivityApp
-                    .getInstance()
-                    .logout();
+            lastUser =
+                SportActivityApp.getInstance()
+                        .getCurrentUser();
+
+            SportActivityApp.getInstance().logout();
 
         } catch (Exception e) {
 
-            e.printStackTrace();
+             e.printStackTrace();
         }
 
         setButtonsDisabled(true);
