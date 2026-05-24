@@ -14,6 +14,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.geometry.Point2D;
 import javafx.scene.Group;
+import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.chart.AreaChart;
 import javafx.scene.chart.XYChart;
@@ -169,6 +170,7 @@ public class FXMLDocumentController implements Initializable {
         altitudeChart.getData().clear();
         altitudeChart.setLegendVisible(false); // Since we just have 1 series
         altitudeChart.setCreateSymbols(false); // Disable circles on every point to make it look like a smooth area
+        
         altitudeChart.getData().add(series);
     }
 
@@ -238,7 +240,7 @@ public class FXMLDocumentController implements Initializable {
     // -------------------------------------------------
     // DIBUJAR SEGMENTOS CON COLOR
     // -------------------------------------------------
-
+    
     for (int i = 0; i < points.size() - 1; i++) {
 
         TrackPoint p1 = points.get(i);
@@ -307,6 +309,9 @@ public class FXMLDocumentController implements Initializable {
     private void drawAnnotations() {
         if (currentActivity == null || projection == null) return;
         
+        // Limpiar anotaciones previas del panel para evitar duplicaciones
+        mapPane.getChildren().removeIf(node -> "annotation".equals(node.getUserData()));
+        
         List<Annotation> annotations = currentActivity.getAnnotations();
         if (annotations == null) return;
 
@@ -319,23 +324,24 @@ public class FXMLDocumentController implements Initializable {
                 try { color = Color.web(ann.getColor()); } catch (Exception e) {}
             }
             
+            Node annotationNode = null;
             if (ann.getType() == AnnotationType.POINT) {
                 Point2D p = projection.project(pts.get(0));
                 Circle c = new Circle(p.getX(), p.getY(), 5, color);
-                mapPane.getChildren().add(c);
+                annotationNode = c;
             } else if (ann.getType() == AnnotationType.TEXT) {
                 Point2D p = projection.project(pts.get(0));
                 Text t = new Text(p.getX(), p.getY(), ann.getText());
                 t.setFill(color);
                 t.setStyle("-fx-font-weight: bold; -fx-font-size: 14;");
-                mapPane.getChildren().add(t);
+                annotationNode = t;
             } else if (ann.getType() == AnnotationType.LINE && pts.size() >= 2) {
                 Point2D p1 = projection.project(pts.get(0));
                 Point2D p2 = projection.project(pts.get(1));
                 Line l = new Line(p1.getX(), p1.getY(), p2.getX(), p2.getY());
                 l.setStroke(color);
                 l.setStrokeWidth(ann.getStrokeWidth());
-                mapPane.getChildren().add(l);
+                annotationNode = l;
             } else if (ann.getType() == AnnotationType.CIRCLE && pts.size() >= 2) {
                 Point2D center = projection.project(pts.get(0));
                 Point2D edge = projection.project(pts.get(1));
@@ -344,27 +350,94 @@ public class FXMLDocumentController implements Initializable {
                 c.setStroke(color);
                 c.setStrokeWidth(ann.getStrokeWidth());
                 c.setFill(Color.TRANSPARENT);
-                mapPane.getChildren().add(c);
+                annotationNode = c;
+            }
+            
+            if (annotationNode != null) {
+                annotationNode.setUserData("annotation");
+                setupAnnotationInteraction(annotationNode, ann);
+                mapPane.getChildren().add(annotationNode);
             }
         }
     }
+
+    private void setupAnnotationInteraction(Node node, Annotation ann) {
+        node.setOnMouseClicked(e -> {
+            if (e.getButton() == MouseButton.SECONDARY) {
+                e.consume(); // Prevent the map's context menu from showing
+                
+                MenuItem miDelete = new MenuItem("Eliminar");
+                miDelete.setOnAction(evt -> {
+                    try {
+                        upv.ipc.sportlib.SportActivityApp.getInstance().removeAnnotation(ann);
+                        // Remover visualmente de forma directa, sin depender de la lista de la actividad
+                        mapPane.getChildren().remove(node);
+                    } catch (Exception ex) {
+                        ex.printStackTrace();
+                    }
+                });
+                
+                MenuItem miColor = new MenuItem("Cambiar Color");
+                miColor.setOnAction(evt -> {
+                    ColorPicker cp = new ColorPicker();
+                    if (ann.getColor() != null && !ann.getColor().isEmpty()) {
+                        try { cp.setValue(Color.web(ann.getColor())); } catch(Exception ex) {}
+                    }
+                    Alert colorAlert = new Alert(Alert.AlertType.CONFIRMATION);
+                    colorAlert.setTitle("Cambiar Color");
+                    colorAlert.setHeaderText("Selecciona el nuevo color:");
+                    colorAlert.getDialogPane().setContent(cp);
+                    colorAlert.showAndWait().ifPresent(res -> {
+                        if (res == ButtonType.OK) {
+                            String hex = String.format("#%02X%02X%02X",
+                                    (int)(cp.getValue().getRed() * 255),
+                                    (int)(cp.getValue().getGreen() * 255),
+                                    (int)(cp.getValue().getBlue() * 255));
+                            ann.setColor(hex);
+                            try {
+                                upv.ipc.sportlib.SportActivityApp.getInstance().updateAnnotationColor(ann);
+                                // Actualizar color visualmente al instante
+                                Color newColor = Color.web(hex);
+                                if (node instanceof Circle) {
+                                    Circle c = (Circle) node;
+                                    if (c.getFill() == Color.TRANSPARENT) {
+                                        c.setStroke(newColor);
+                                    } else {
+                                        c.setFill(newColor);
+                                    }
+                                } else if (node instanceof Text) {
+                                    ((Text) node).setFill(newColor);
+                                } else if (node instanceof Line) {
+                                    ((Line) node).setStroke(newColor);
+                                }
+                            } catch (Exception ex) {
+                                ex.printStackTrace();
+                            }
+                        }
+                    });
+                });
+                
+                ContextMenu ctx = new ContextMenu(miDelete, miColor);
+                ctx.show(node, e.getScreenX(), e.getScreenY());
+            }
+        });
+    }
     
     private Color getSpeedColor(double speed) {
-
-    if (speed < 6) {
-        return Color.BLUE;      // lento
-    } else if (speed < 10) {
-        return Color.CYAN;
-    } else if (speed < 14) {
-        return Color.LIMEGREEN;
-    } else if (speed < 18) {
-        return Color.YELLOW;
-    } else if (speed < 22) {
-        return Color.ORANGE;
-    } else {
-        return Color.RED;       // muy rápido
+        if (speed < 6) {
+            return Color.BLUE;      // lento
+        } else if (speed < 10) {
+            return Color.CYAN;
+        } else if (speed < 14) {
+            return Color.LIMEGREEN;
+        } else if (speed < 18) {
+            return Color.YELLOW;
+        } else if (speed < 22) {
+            return Color.ORANGE;
+        } else {
+            return Color.RED;       // muy rápido
+        }
     }
-}
     // =====================================================
     // ZOOM
     // =====================================================
@@ -399,9 +472,10 @@ public class FXMLDocumentController implements Initializable {
 
         if (projection == null) return;
 
+        Point2D localCoord = mapPane.sceneToLocal(event.getSceneX(), event.getSceneY());
         GeoPoint geo = projection.unproject(
-                event.getX(),
-                event.getY()
+                localCoord.getX(),
+                localCoord.getY()
         );
 
         mousePosition.setText(
@@ -444,7 +518,8 @@ public class FXMLDocumentController implements Initializable {
         }
 
         if (event.getButton() == MouseButton.PRIMARY && insertionMode && projection != null) {
-            GeoPoint geo = projection.unproject(event.getX(), event.getY());
+            Point2D localCoord = mapPane.sceneToLocal(event.getSceneX(), event.getSceneY());
+            GeoPoint geo = projection.unproject(localCoord.getX(), localCoord.getY());
             currentAnnotationPoints.add(geo);
 
             if (currentAnnotationType == AnnotationType.POINT || currentAnnotationType == AnnotationType.TEXT) {
