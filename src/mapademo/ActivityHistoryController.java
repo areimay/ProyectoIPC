@@ -41,6 +41,13 @@ public class ActivityHistoryController implements Initializable {
     @FXML
     private TableColumn<Activity, Activity> colActions;
 
+    @FXML
+    private Label lblMonthTotals;
+    @FXML
+    private Label lblTotalDistance;
+    @FXML
+    private Label lblTotalDuration;
+
     private ObservableList<Activity> activityList = FXCollections.observableArrayList();
     private DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     private DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm");
@@ -157,6 +164,7 @@ public class ActivityHistoryController implements Initializable {
                         try {
                             SportActivityApp.getInstance().removeActivity(activity);
                             activityList.remove(activity);
+                            calculateMonthTotals();
                         } catch (Exception e) {
                             e.printStackTrace();
                         }
@@ -184,9 +192,38 @@ public class ActivityHistoryController implements Initializable {
             if (userActivities != null) {
                 activityList.setAll(userActivities);
                 activitiesTable.setItems(activityList);
+                calculateMonthTotals();
             }
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    private void calculateMonthTotals() {
+        LocalDateTime now = LocalDateTime.now();
+        int currentMonth = now.getMonthValue();
+        int currentYear = now.getYear();
+
+        double totalDistance = 0;
+        Duration totalDuration = Duration.ZERO;
+        int count = 0;
+
+        for (Activity a : activityList) {
+            LocalDateTime start = a.getStartTime();
+            if (start != null && start.getMonthValue() == currentMonth && start.getYear() == currentYear) {
+                totalDistance += a.getTotalDistance();
+                if (a.getDuration() != null) {
+                    totalDuration = totalDuration.plus(a.getDuration());
+                }
+                count++;
+            }
+        }
+
+        lblMonthTotals.setText(now.getMonth().name() + " " + currentYear + " (" + count + " activities)");
+        lblTotalDistance.setText(String.format("%.2f km", totalDistance / 1000.0));
+        
+        long hours = totalDuration.toHours();
+        long minutes = totalDuration.toMinutesPart();
+        lblTotalDuration.setText(String.format("%dh %02dm", hours, minutes));
     }
 }
