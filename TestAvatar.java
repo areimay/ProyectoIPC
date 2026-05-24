@@ -5,7 +5,7 @@ import java.io.File;
 public class TestAvatar {
     public static void main(String[] args) throws Exception {
         SportActivityApp app = SportActivityApp.getInstance();
-        boolean ok = app.login("a", "Tester_123!");
+        boolean ok = app.login("a", "a");
         if (!ok) {
             System.out.println("Login failed");
             return;
