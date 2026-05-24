@@ -27,7 +27,7 @@ public class ActivityHistoryController implements Initializable {
     @FXML
     private TableView<Activity> activitiesTable;
     @FXML
-    private TableColumn<Activity, String> colName;
+    private TableColumn<Activity, Activity> colName;
     @FXML
     private TableColumn<Activity, String> colDate;
     @FXML
@@ -52,7 +52,51 @@ public class ActivityHistoryController implements Initializable {
         activitiesTable.setPlaceholder(placeholderLabel);
 
         // Setup columns
-        colName.setCellValueFactory(cellData -> new SimpleStringProperty(cellData.getValue().getName()));
+        colName.setCellValueFactory(param -> new SimpleObjectProperty<>(param.getValue()));
+        
+        colName.setCellFactory(param -> new TableCell<Activity, Activity>() {
+            private final Button btnRename = new Button("✎");
+            private final Label lblName = new Label();
+            private final HBox pane = new HBox(5, btnRename, lblName);
+
+            {
+                pane.setAlignment(Pos.CENTER_LEFT);
+                btnRename.setStyle("-fx-background-color: transparent; -fx-cursor: hand; -fx-padding: 0;");
+                btnRename.setOnAction(event -> {
+                    Activity activity = getItem();
+                    if (activity != null) {
+                        javafx.scene.control.TextInputDialog dialog = new javafx.scene.control.TextInputDialog(activity.getName());
+                        dialog.setTitle("Rename Activity");
+                        dialog.setHeaderText("Enter a new name for this activity:");
+                        dialog.setContentText("Name:");
+
+                        java.util.Optional<String> result = dialog.showAndWait();
+                        result.ifPresent(newName -> {
+                            if (!newName.trim().isEmpty() && !newName.equals(activity.getName())) {
+                                try {
+                                    SportActivityApp.getInstance().renameActivity(activity, newName.trim());
+                                    lblName.setText(newName.trim());
+                                    activitiesTable.refresh();
+                                } catch (Exception e) {
+                                    e.printStackTrace();
+                                }
+                            }
+                        });
+                    }
+                });
+            }
+
+            @Override
+            protected void updateItem(Activity activity, boolean empty) {
+                super.updateItem(activity, empty);
+                if (empty || activity == null) {
+                    setGraphic(null);
+                } else {
+                    lblName.setText(activity.getName());
+                    setGraphic(pane);
+                }
+            }
+        });
         
         colDate.setCellValueFactory(cellData -> {
             LocalDateTime start = cellData.getValue().getStartTime();
