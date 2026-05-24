@@ -8,6 +8,7 @@ import javafx.beans.binding.Bindings;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.PasswordField;
@@ -138,7 +139,7 @@ public class ProfileController implements Initializable {
     }
 
     @FXML
-    private void onSelectAvatarClicked(MouseEvent event) {
+    private void onSelectAvatarClicked() {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Select Avatar Image");
         fileChooser.getExtensionFilters().addAll(
@@ -146,8 +147,8 @@ public class ProfileController implements Initializable {
         );
         File selectedFile = fileChooser.showOpenDialog(text_nickname.getScene().getWindow());
         if (selectedFile != null) {
-            avatarPath = selectedFile.toURI().toString();
-            avatar_image.setImage(new Image(avatarPath));
+            avatarPath = selectedFile.getAbsolutePath();
+            avatar_image.setImage(new Image(selectedFile.toURI().toString()));
         }
     }
 
@@ -167,7 +168,12 @@ public class ProfileController implements Initializable {
             app.updateCurrentUser(email, pass, birth, avatarPath);
             
             MainContainerController.getInstance().updateAvatar();
-            MainContainerController.getInstance().setView("InitialPage.fxml");
+            
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Profile Update");
+            alert.setHeaderText(null);
+            alert.setContentText("Profile updated successfully!");
+            alert.showAndWait();
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -176,6 +182,7 @@ public class ProfileController implements Initializable {
 
     @FXML
     private void onCancelClicked(ActionEvent event) {
-        MainContainerController.getInstance().setView("InitialPage.fxml");
+        // Just reload the profile page to discard changes
+        MainContainerController.getInstance().setView("Profile.fxml");
     }
 }

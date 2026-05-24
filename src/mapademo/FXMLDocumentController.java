@@ -15,6 +15,7 @@ import javafx.fxml.Initializable;
 import javafx.geometry.Point2D;
 import javafx.scene.Group;
 import javafx.scene.control.*;
+import javafx.scene.layout.GridPane;
 import javafx.scene.chart.AreaChart;
 import javafx.scene.chart.XYChart;
 import javafx.scene.image.Image;
@@ -432,6 +433,64 @@ public class FXMLDocumentController implements Initializable {
         alert.showAndWait();
     }
 
+    private static class AnnotationData {
+        String text;
+        String color;
+        boolean cancelled;
+    }
+
+    private AnnotationData showAnnotationDialog(boolean needsText) {
+        Dialog<AnnotationData> dialog = new Dialog<>();
+        dialog.setTitle("Anotación");
+        dialog.setHeaderText("Configura tu anotación");
+        
+        ButtonType okButtonType = new ButtonType("Aceptar", ButtonBar.ButtonData.OK_DONE);
+        dialog.getDialogPane().getButtonTypes().addAll(okButtonType, ButtonType.CANCEL);
+        
+        GridPane grid = new GridPane();
+        grid.setHgap(10);
+        grid.setVgap(10);
+        grid.setPadding(new javafx.geometry.Insets(20, 150, 10, 10));
+        
+        TextField textF = new TextField();
+        ColorPicker colorP = new ColorPicker(Color.RED);
+        
+        if (needsText) {
+            grid.add(new Label("Texto:"), 0, 0);
+            grid.add(textF, 1, 0);
+            grid.add(new Label("Color:"), 0, 1);
+            grid.add(colorP, 1, 1);
+        } else {
+            grid.add(new Label("Color:"), 0, 0);
+            grid.add(colorP, 1, 0);
+        }
+        
+        dialog.getDialogPane().setContent(grid);
+        
+        dialog.setResultConverter(dialogButton -> {
+            if (dialogButton == okButtonType) {
+                AnnotationData data = new AnnotationData();
+                data.text = needsText ? textF.getText() : "";
+                Color c = colorP.getValue();
+                data.color = String.format("#%02X%02X%02X",
+                    (int)(c.getRed() * 255),
+                    (int)(c.getGreen() * 255),
+                    (int)(c.getBlue() * 255));
+                data.cancelled = false;
+                return data;
+            }
+            AnnotationData data = new AnnotationData();
+            data.cancelled = true;
+            return data;
+        });
+        
+        return dialog.showAndWait().orElseGet(() -> {
+            AnnotationData data = new AnnotationData();
+            data.cancelled = true;
+            return data;
+        });
+    }
+
     @FXML
     private void onMapClicked(MouseEvent event) {
         if (event.getButton() == MouseButton.SECONDARY) {
@@ -448,19 +507,14 @@ public class FXMLDocumentController implements Initializable {
             currentAnnotationPoints.add(geo);
 
             if (currentAnnotationType == AnnotationType.POINT || currentAnnotationType == AnnotationType.TEXT) {
-                String text = "";
-                if (currentAnnotationType == AnnotationType.TEXT) {
-                    TextInputDialog dialog = new TextInputDialog();
-                    dialog.setTitle("Añadir texto");
-                    dialog.setHeaderText("Introduce el texto de la anotación:");
-                    java.util.Optional<String> result = dialog.showAndWait();
-                    if (result.isPresent()) text = result.get();
-                    else {
-                        insertionMode = false;
-                        return;
-                    }
+                boolean needsText = (currentAnnotationType == AnnotationType.TEXT);
+                AnnotationData data = showAnnotationDialog(needsText);
+                if (data.cancelled) {
+                    insertionMode = false;
+                    return;
                 }
-                Annotation ann = new Annotation(currentAnnotationType, text, "red", 3.0, new java.util.ArrayList<>(currentAnnotationPoints));
+                
+                Annotation ann = new Annotation(currentAnnotationType, data.text, data.color, 3.0, new java.util.ArrayList<>(currentAnnotationPoints));
                 try {
                     upv.ipc.sportlib.SportActivityApp.getInstance().addAnnotation(currentActivity, ann);
                 } catch (Exception e) {
@@ -470,7 +524,13 @@ public class FXMLDocumentController implements Initializable {
                 insertionMode = false;
             } else if (currentAnnotationType == AnnotationType.CIRCLE || currentAnnotationType == AnnotationType.LINE) {
                 if (currentAnnotationPoints.size() == 2) {
-                    Annotation ann = new Annotation(currentAnnotationType, "", "red", 3.0, new java.util.ArrayList<>(currentAnnotationPoints));
+                    AnnotationData data = showAnnotationDialog(false);
+                    if (data.cancelled) {
+                        insertionMode = false;
+                        return;
+                    }
+                    
+                    Annotation ann = new Annotation(currentAnnotationType, "", data.color, 3.0, new java.util.ArrayList<>(currentAnnotationPoints));
                     try {
                         upv.ipc.sportlib.SportActivityApp.getInstance().addAnnotation(currentActivity, ann);
                     } catch (Exception e) {

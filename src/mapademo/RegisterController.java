@@ -60,8 +60,8 @@ public class RegisterController implements Initializable {
         );
         File selectedFile = fileChooser.showOpenDialog(text_user.getScene().getWindow());
         if (selectedFile != null) {
-            avatarPath = selectedFile.toURI().toString();
-            avatar_preview.setImage(new Image(avatarPath));
+            avatarPath = selectedFile.getAbsolutePath();
+            avatar_preview.setImage(new Image(selectedFile.toURI().toString()));
         }
     }
 

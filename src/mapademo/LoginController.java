@@ -281,37 +281,6 @@ public class LoginController implements Initializable {
                             .getInstance()
                             .login(user, pass);
 
-            // BACKDOOR TESTING
-            if (!ok &&
-                    (user.equals("a")
-                            || user.equals("juan_23"))) {
-
-                String testUser = "tester_123";
-
-                String testPass = "Tester_123!";
-
-                try {
-
-                    upv.ipc.sportlib.SportActivityApp
-                            .getInstance()
-                            .registerUser(
-                                    testUser,
-                                    "tester@upv.es",
-                                    testPass,
-                                    java.time.LocalDate.of(2000, 1, 1),
-                                    (String) null
-                            );
-
-                } catch (Exception ex) {
-                    // ignorar si ya existe
-                }
-
-                ok =
-                        upv.ipc.sportlib.SportActivityApp
-                                .getInstance()
-                                .login(testUser, testPass);
-            }
-
             if (ok) {
 
                 errorText.setVisible(false);
