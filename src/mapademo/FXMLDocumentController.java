@@ -15,6 +15,8 @@ import javafx.fxml.Initializable;
 import javafx.geometry.Point2D;
 import javafx.scene.Group;
 import javafx.scene.control.*;
+import javafx.scene.chart.AreaChart;
+import javafx.scene.chart.XYChart;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseButton;
@@ -48,6 +50,8 @@ public class FXMLDocumentController implements Initializable {
 
     private ContextMenu mapContextMenu;
     private boolean insertionMode = false;
+    private AnnotationType currentAnnotationType;
+    private List<GeoPoint> currentAnnotationPoints = new java.util.ArrayList<>();
 
     // =====================================================
     // FXML
@@ -56,6 +60,15 @@ public class FXMLDocumentController implements Initializable {
     @FXML private ScrollPane map_scrollpane;
     @FXML private Slider zoom_slider;
     @FXML private Label mousePosition;
+
+    @FXML private Label lblTotalDistance;
+    @FXML private Label lblDuration;
+    @FXML private Label lblAvgSpeed;
+    @FXML private Label lblPace;
+    @FXML private Label lblElevationGain;
+    @FXML private Label lblMaxAltitude;
+    @FXML private Label lblMinAltitude;
+    @FXML private AreaChart<Number, Number> altitudeChart;
 
     // =====================================================
     // INITIALIZE
@@ -72,10 +85,17 @@ public class FXMLDocumentController implements Initializable {
                 (obs, oldVal, newVal) -> zoom(newVal.doubleValue())
         );
 
-        MenuItem miText = new MenuItem("Añadir texto");
-        MenuItem miCircle = new MenuItem("Añadir círculo");
+        MenuItem miDot = new MenuItem("Dot");
+        MenuItem miText = new MenuItem("Text");
+        MenuItem miCircle = new MenuItem("Circle");
+        MenuItem miLine = new MenuItem("Line");
 
-        mapContextMenu = new ContextMenu(miText, miCircle);
+        miDot.setOnAction(e -> startAnnotation(AnnotationType.POINT));
+        miText.setOnAction(e -> startAnnotation(AnnotationType.TEXT));
+        miCircle.setOnAction(e -> startAnnotation(AnnotationType.CIRCLE));
+        miLine.setOnAction(e -> startAnnotation(AnnotationType.LINE));
+
+        mapContextMenu = new ContextMenu(miDot, miText, miCircle, miLine);
         
         zoomGroup = new Group(mapPane);
 
@@ -111,6 +131,45 @@ public class FXMLDocumentController implements Initializable {
         buildMap(imgFile);
 
         drawActivity(activity);
+        updateStatistics(activity);
+    }
+
+    private void updateStatistics(Activity activity) {
+        lblTotalDistance.setText(String.format("%.2f km", activity.getTotalDistance() / 1000.0));
+        
+        java.time.Duration dur = activity.getDuration();
+        if (dur != null) {
+            lblDuration.setText(String.format("%02d:%02d:%02d", dur.toHours(), dur.toMinutesPart(), dur.toSecondsPart()));
+        } else {
+            lblDuration.setText("00:00:00");
+        }
+        
+        lblAvgSpeed.setText(String.format("%.2f km/h", activity.getAverageSpeed()));
+        lblPace.setText(String.format("%.2f min/km", activity.getAveragePace()));
+        lblElevationGain.setText(String.format("%.0f m", activity.getElevationGain()));
+        lblMaxAltitude.setText(String.format("%.0f m", activity.getMaxElevation()));
+        lblMinAltitude.setText(String.format("%.0f m", activity.getMinElevation()));
+
+        // Populating the chart
+        XYChart.Series<Number, Number> series = new XYChart.Series<>();
+        series.setName("Altitude");
+        
+        double accumulatedDistance = 0.0;
+        List<TrackPoint> points = activity.getTrackPoints();
+        for (int i = 0; i < points.size(); i++) {
+            TrackPoint current = points.get(i);
+            if (i > 0) {
+                TrackPoint prev = points.get(i - 1);
+                // using the static method from GeoUtils for the distance between two points if distanceTo isn't available
+                // Wait, it's safer to use the total distance directly if there is a problem, but let's try GeoUtils.distance
+                accumulatedDistance += GeoUtils.distance(prev, current) / 1000.0;
+            }
+            series.getData().add(new XYChart.Data<>(accumulatedDistance, current.getElevation()));
+        }
+        altitudeChart.getData().clear();
+        altitudeChart.setLegendVisible(false); // Since we just have 1 series
+        altitudeChart.setCreateSymbols(false); // Disable circles on every point to make it look like a smooth area
+        altitudeChart.getData().add(series);
     }
 
     // =====================================================
@@ -241,7 +300,54 @@ public class FXMLDocumentController implements Initializable {
             startCircle,
             endCircle
     );
+
+    drawAnnotations();
 }
+    
+    private void drawAnnotations() {
+        if (currentActivity == null || projection == null) return;
+        
+        List<Annotation> annotations = currentActivity.getAnnotations();
+        if (annotations == null) return;
+
+        for (Annotation ann : annotations) {
+            List<GeoPoint> pts = ann.getGeoPoints();
+            if (pts == null || pts.isEmpty()) continue;
+            
+            Color color = Color.RED;
+            if (ann.getColor() != null && !ann.getColor().isEmpty()) {
+                try { color = Color.web(ann.getColor()); } catch (Exception e) {}
+            }
+            
+            if (ann.getType() == AnnotationType.POINT) {
+                Point2D p = projection.project(pts.get(0));
+                Circle c = new Circle(p.getX(), p.getY(), 5, color);
+                mapPane.getChildren().add(c);
+            } else if (ann.getType() == AnnotationType.TEXT) {
+                Point2D p = projection.project(pts.get(0));
+                Text t = new Text(p.getX(), p.getY(), ann.getText());
+                t.setFill(color);
+                t.setStyle("-fx-font-weight: bold; -fx-font-size: 14;");
+                mapPane.getChildren().add(t);
+            } else if (ann.getType() == AnnotationType.LINE && pts.size() >= 2) {
+                Point2D p1 = projection.project(pts.get(0));
+                Point2D p2 = projection.project(pts.get(1));
+                Line l = new Line(p1.getX(), p1.getY(), p2.getX(), p2.getY());
+                l.setStroke(color);
+                l.setStrokeWidth(ann.getStrokeWidth());
+                mapPane.getChildren().add(l);
+            } else if (ann.getType() == AnnotationType.CIRCLE && pts.size() >= 2) {
+                Point2D center = projection.project(pts.get(0));
+                Point2D edge = projection.project(pts.get(1));
+                double radius = center.distance(edge);
+                Circle c = new Circle(center.getX(), center.getY(), radius);
+                c.setStroke(color);
+                c.setStrokeWidth(ann.getStrokeWidth());
+                c.setFill(Color.TRANSPARENT);
+                mapPane.getChildren().add(c);
+            }
+        }
+    }
     
     private Color getSpeedColor(double speed) {
 
@@ -308,16 +414,73 @@ public class FXMLDocumentController implements Initializable {
     }
 
     // =====================================================
-    // CONTEXT MENU
+    // CONTEXT MENU & ANNOTATIONS
     // =====================================================
 
-    private void onMapRightClick(double x, double y) {
+    private void startAnnotation(AnnotationType type) {
+        insertionMode = true;
+        currentAnnotationType = type;
+        currentAnnotationPoints.clear();
+        
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Anotación");
+        if (type == AnnotationType.POINT || type == AnnotationType.TEXT) {
+            alert.setHeaderText("Haz clic en el mapa para situar la anotación.");
+        } else {
+            alert.setHeaderText("Haz clic en el mapa dos veces para dibujar la figura.");
+        }
+        alert.showAndWait();
+    }
 
-        mapContextMenu.show(
-                mapPane.getScene().getWindow(),
-                mapPane.localToScreen(x, y).getX(),
-                mapPane.localToScreen(x, y).getY()
-        );
+    @FXML
+    private void onMapClicked(MouseEvent event) {
+        if (event.getButton() == MouseButton.SECONDARY) {
+            mapContextMenu.show(
+                    mapPane.getScene().getWindow(),
+                    event.getScreenX(),
+                    event.getScreenY()
+            );
+            return;
+        }
+
+        if (event.getButton() == MouseButton.PRIMARY && insertionMode && projection != null) {
+            GeoPoint geo = projection.unproject(event.getX(), event.getY());
+            currentAnnotationPoints.add(geo);
+
+            if (currentAnnotationType == AnnotationType.POINT || currentAnnotationType == AnnotationType.TEXT) {
+                String text = "";
+                if (currentAnnotationType == AnnotationType.TEXT) {
+                    TextInputDialog dialog = new TextInputDialog();
+                    dialog.setTitle("Añadir texto");
+                    dialog.setHeaderText("Introduce el texto de la anotación:");
+                    java.util.Optional<String> result = dialog.showAndWait();
+                    if (result.isPresent()) text = result.get();
+                    else {
+                        insertionMode = false;
+                        return;
+                    }
+                }
+                Annotation ann = new Annotation(currentAnnotationType, text, "red", 3.0, new java.util.ArrayList<>(currentAnnotationPoints));
+                try {
+                    upv.ipc.sportlib.SportActivityApp.getInstance().addAnnotation(currentActivity, ann);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+                drawAnnotations();
+                insertionMode = false;
+            } else if (currentAnnotationType == AnnotationType.CIRCLE || currentAnnotationType == AnnotationType.LINE) {
+                if (currentAnnotationPoints.size() == 2) {
+                    Annotation ann = new Annotation(currentAnnotationType, "", "red", 3.0, new java.util.ArrayList<>(currentAnnotationPoints));
+                    try {
+                        upv.ipc.sportlib.SportActivityApp.getInstance().addAnnotation(currentActivity, ann);
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+                    drawAnnotations();
+                    insertionMode = false;
+                }
+            }
+        }
     }
 
     // =====================================================

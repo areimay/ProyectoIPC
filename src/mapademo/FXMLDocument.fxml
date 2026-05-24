@@ -31,11 +31,56 @@
                <items>
                   <AnchorPane>
                      <children>
-                        <ScrollPane fx:id="map_scrollpane" hbarPolicy="ALWAYS" onMouseMoved="#showPosition" pannable="true" prefHeight="398.0" prefWidth="358.0" vbarPolicy="ALWAYS" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                        <ScrollPane fx:id="map_scrollpane" hbarPolicy="ALWAYS" onMouseMoved="#showPosition" onMouseClicked="#onMapClicked" pannable="true" prefHeight="398.0" prefWidth="358.0" vbarPolicy="ALWAYS" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                            <content>
                                 <Pane fx:id="mapPane"/>
                             </content>
                         </ScrollPane>
+                        
+                        <!-- ALTITUDE CHART (TOP LEFT) -->
+                        <AreaChart fx:id="altitudeChart" prefHeight="200.0" prefWidth="300.0" title="Altitude Profile" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="10.0" style="-fx-background-color: rgba(255, 255, 255, 0.85); -fx-border-color: black; -fx-border-width: 2;">
+                          <xAxis>
+                            <NumberAxis side="BOTTOM" label="Distance (km)" />
+                          </xAxis>
+                          <yAxis>
+                            <NumberAxis side="LEFT" label="Altitude (m)" />
+                          </yAxis>
+                        </AreaChart>
+                        
+                        <!-- STATISTICS BOX (TOP RIGHT) -->
+                        <VBox spacing="5.0" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0" style="-fx-background-color: rgba(255, 255, 255, 0.85); -fx-padding: 10; -fx-border-color: black; -fx-border-width: 2;">
+                            <children>
+                                <Label text="Total distance:" style="-fx-font-size: 14; -fx-font-weight: bold;" />
+                                <Label fx:id="lblTotalDistance" text="0 km" />
+                                <Label text="Duration:" style="-fx-font-size: 14; -fx-font-weight: bold;" />
+                                <Label fx:id="lblDuration" text="00:00:00" />
+                                <Label text="Average speed:" style="-fx-font-size: 14; -fx-font-weight: bold;" />
+                                <Label fx:id="lblAvgSpeed" text="0 km/h" />
+                                <Label text="Pace:" style="-fx-font-size: 14; -fx-font-weight: bold;" />
+                                <Label fx:id="lblPace" text="-" />
+                                <Label text="Accumulated elevation gain:" style="-fx-font-size: 14; -fx-font-weight: bold;" />
+                                <Label fx:id="lblElevationGain" text="0 m" />
+                                <Label text="Maximum altitude:" style="-fx-font-size: 14; -fx-font-weight: bold;" />
+                                <Label fx:id="lblMaxAltitude" text="0 m" />
+                                <Label text="Minimum altitude:" style="-fx-font-size: 14; -fx-font-weight: bold;" />
+                                <Label fx:id="lblMinAltitude" text="0 m" />
+                                
+                                <!-- LEGEND -->
+                                <Label text="Velocidad:" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-padding: 10 0 0 0;" />
+                                <HBox alignment="CENTER_LEFT" spacing="5.0">
+                                    <Region prefHeight="10.0" prefWidth="20.0" style="-fx-background-color: red;" />
+                                    <Label text="Rápido" />
+                                </HBox>
+                                <HBox alignment="CENTER_LEFT" spacing="5.0">
+                                    <Region prefHeight="10.0" prefWidth="20.0" style="-fx-background-color: orange;" />
+                                    <Label text="Promedio" />
+                                </HBox>
+                                <HBox alignment="CENTER_LEFT" spacing="5.0">
+                                    <Region prefHeight="10.0" prefWidth="20.0" style="-fx-background-color: blue;" />
+                                    <Label text="Lento" />
+                                </HBox>
+                            </children>
+                        </VBox>
                      </children>
                   </AnchorPane>
                </items>
