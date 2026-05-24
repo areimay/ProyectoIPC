@@ -42,6 +42,15 @@ public class MainContainerController implements Initializable {
         return instance;
     }
 
+    public void updateAvatar() {
+        upv.ipc.sportlib.User user = SportActivityApp.getInstance().getCurrentUser();
+        if (user != null && user.getAvatar() != null) {
+            imgProfile.setImage(user.getAvatar());
+        } else {
+            imgProfile.setImage(new Image(getClass().getResource("/resources/default_avatar.png").toExternalForm()));
+        }
+    }
+
     public void setView(String fxml) {
         loadView(fxml);
     }

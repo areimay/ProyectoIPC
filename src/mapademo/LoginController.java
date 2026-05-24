@@ -324,6 +324,10 @@ public class LoginController implements Initializable {
 
                 MainContainerController
                         .getInstance()
+                        .updateAvatar();
+
+                MainContainerController
+                        .getInstance()
                         .loadViewCurrentActivity();
 
             } else {

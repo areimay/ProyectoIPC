@@ -147,6 +147,7 @@ public class RegisterController implements Initializable {
                 boolean loggedIn = upv.ipc.sportlib.SportActivityApp.getInstance().login(user, pass);
                 if (loggedIn) {
                     MainContainerController.getInstance().setButtonsDisabled(false);
+                    MainContainerController.getInstance().updateAvatar();
                     MainContainerController.getInstance().loadViewCurrentActivity();
                 }
             }
