@@ -10,6 +10,7 @@ import javafx.fxml.Initializable;
 
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 
 import javafx.stage.FileChooser;
 import javafx.stage.FileChooser.ExtensionFilter;
@@ -31,6 +32,12 @@ public class ImportGPXActivityController implements Initializable {
     @FXML
     private Button btnChoose;
 
+    @FXML
+    private TextField textActivityName;
+
+    @FXML
+    private Label labelErrorName;
+
     private File selectedFile;
 
     @Override
@@ -41,6 +48,16 @@ public class ImportGPXActivityController implements Initializable {
         selectedFileLabel.setText("No file selected");
 
         btnSave.setDisable(true);
+        
+        textActivityName.setDisable(true);
+        textActivityName.setText("");
+        
+        labelErrorName.managedProperty().bind(labelErrorName.visibleProperty());
+        labelErrorName.setVisible(false);
+
+        textActivityName.textProperty().addListener((observable, oldValue, newValue) -> {
+            validateInputs();
+        });
     }
 
     // ---------------------------------------------------
@@ -85,6 +102,9 @@ public class ImportGPXActivityController implements Initializable {
                     true
             );
 
+            textActivityName.setDisable(true);
+            textActivityName.setText("");
+            labelErrorName.setVisible(false);
             btnSave.setDisable(true);
 
             return;
@@ -104,7 +124,14 @@ public class ImportGPXActivityController implements Initializable {
                 false
         );
 
-        btnSave.setDisable(false);
+        textActivityName.setDisable(false);
+        String defaultName = file.getName();
+        int lastDot = defaultName.lastIndexOf('.');
+        if (lastDot > 0) {
+            defaultName = defaultName.substring(0, lastDot);
+        }
+        textActivityName.setText(defaultName);
+        validateInputs();
     }
 
     // ---------------------------------------------------
@@ -153,6 +180,12 @@ public class ImportGPXActivityController implements Initializable {
                 return;
             }
 
+            // Renombrar la actividad si tiene un nombre personalizado
+            String customName = textActivityName.getText().trim();
+            if (!customName.isEmpty() && !customName.equals(activity.getName())) {
+                SportActivityApp.getInstance().renameActivity(activity, customName);
+            }
+
             // Correcto
             showMessage(
                     "Activity imported successfully!",
@@ -180,9 +213,8 @@ public class ImportGPXActivityController implements Initializable {
 
         } finally {
 
-            btnSave.setDisable(false);
-
             btnSave.setText("SAVE AND SEE ACTIVITY");
+            validateInputs();
         }
     }
 
@@ -207,4 +239,25 @@ public class ImportGPXActivityController implements Initializable {
             );
         }
     }
-}
+
+    // ---------------------------------------------------
+    // VALIDATE INPUTS
+    // ---------------------------------------------------
+
+    private void validateInputs() {
+        if (selectedFile == null) {
+            btnSave.setDisable(true);
+            labelErrorName.setVisible(false);
+            return;
+        }
+
+        String nameText = textActivityName.getText().trim();
+        if (nameText.isEmpty()) {
+            btnSave.setDisable(true);
+            labelErrorName.setVisible(true);
+        } else {
+            btnSave.setDisable(false);
+            labelErrorName.setVisible(false);
+        }
+    }
+}
