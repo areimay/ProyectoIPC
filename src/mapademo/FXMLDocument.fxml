@@ -60,6 +60,8 @@
                                 <Label fx:id="lblPace" text="-" />
                                 <Label text="Accumulated elevation gain:" style="-fx-font-size: 14; -fx-font-weight: bold;" />
                                 <Label fx:id="lblElevationGain" text="0 m" />
+                                <Label text="Accumulated elevation loss:" style="-fx-font-size: 14; -fx-font-weight: bold;" />
+                                <Label fx:id="lblElevationLoss" text="0 m" />
                                 <Label text="Maximum altitude:" style="-fx-font-size: 14; -fx-font-weight: bold;" />
                                 <Label fx:id="lblMaxAltitude" text="0 m" />
                                 <Label text="Minimum altitude:" style="-fx-font-size: 14; -fx-font-weight: bold;" />

@@ -55,6 +55,10 @@ public class FXMLDocumentController implements Initializable {
     private AnnotationType currentAnnotationType;
     private List<GeoPoint> currentAnnotationPoints = new java.util.ArrayList<>();
 
+    private Circle hoverCircle;
+    private Text hoverText;
+    private List<Double> activityDistances = new java.util.ArrayList<>();
+
     // =====================================================
     // FXML
     // =====================================================
@@ -68,6 +72,7 @@ public class FXMLDocumentController implements Initializable {
     @FXML private Label lblAvgSpeed;
     @FXML private Label lblPace;
     @FXML private Label lblElevationGain;
+    @FXML private Label lblElevationLoss;
     @FXML private Label lblMaxAltitude;
     @FXML private Label lblMinAltitude;
     @FXML private AreaChart<Number, Number> altitudeChart;
@@ -149,6 +154,7 @@ public class FXMLDocumentController implements Initializable {
         lblAvgSpeed.setText(String.format("%.2f km/h", activity.getAverageSpeed()));
         lblPace.setText(String.format("%.2f min/km", activity.getAveragePace()));
         lblElevationGain.setText(String.format("%.0f m", activity.getElevationGain()));
+        lblElevationLoss.setText(String.format("%.0f m", activity.getElevationLoss()));
         lblMaxAltitude.setText(String.format("%.0f m", activity.getMaxElevation()));
         lblMinAltitude.setText(String.format("%.0f m", activity.getMinElevation()));
 
@@ -158,6 +164,7 @@ public class FXMLDocumentController implements Initializable {
         
         double accumulatedDistance = 0.0;
         List<TrackPoint> points = activity.getTrackPoints();
+        activityDistances.clear();
         for (int i = 0; i < points.size(); i++) {
             TrackPoint current = points.get(i);
             if (i > 0) {
@@ -166,6 +173,7 @@ public class FXMLDocumentController implements Initializable {
                 // Wait, it's safer to use the total distance directly if there is a problem, but let's try GeoUtils.distance
                 accumulatedDistance += GeoUtils.distance(prev, current) / 1000.0;
             }
+            activityDistances.add(accumulatedDistance);
             series.getData().add(new XYChart.Data<>(accumulatedDistance, current.getElevation()));
         }
         altitudeChart.getData().clear();
@@ -173,6 +181,75 @@ public class FXMLDocumentController implements Initializable {
         altitudeChart.setCreateSymbols(false); // Disable circles on every point to make it look like a smooth area
         
         altitudeChart.getData().add(series);
+        
+        // Hacer transparente la serie para que no bloquee los eventos del ratón del fondo
+        Node seriesNode = series.getNode();
+        if (seriesNode != null) {
+            seriesNode.setMouseTransparent(true);
+        }
+
+        // Hover interaction
+        Node chartBackground = altitudeChart.lookup(".chart-plot-background");
+        if (chartBackground != null) {
+            chartBackground.setOnMouseMoved(event -> {
+                double mouseX = event.getX();
+                Number xValue = altitudeChart.getXAxis().getValueForDisplay(mouseX);
+                if (xValue != null) {
+                    highlightPointOnMap(xValue.doubleValue());
+                }
+            });
+            chartBackground.setOnMouseExited(event -> {
+                if (hoverCircle != null) {
+                    mapPane.getChildren().remove(hoverCircle);
+                    mapPane.getChildren().remove(hoverText);
+                    hoverCircle = null;
+                    hoverText = null;
+                }
+            });
+        }
+    }
+
+    private void highlightPointOnMap(double distanceKm) {
+        if (currentActivity == null || projection == null || activityDistances == null || activityDistances.isEmpty()) return;
+        
+        int closestIndex = 0;
+        double minDiff = Double.MAX_VALUE;
+        for (int i = 0; i < activityDistances.size(); i++) {
+            double diff = Math.abs(activityDistances.get(i) - distanceKm);
+            if (diff < minDiff) {
+                minDiff = diff;
+                closestIndex = i;
+            }
+        }
+        
+        TrackPoint tp = currentActivity.getTrackPoints().get(closestIndex);
+        Point2D p = projection.project(tp);
+        
+        if (hoverCircle == null) {
+            hoverCircle = new Circle(p.getX(), p.getY(), 7, Color.DODGERBLUE);
+            hoverCircle.setStroke(Color.WHITE);
+            hoverCircle.setStrokeWidth(2);
+            mapPane.getChildren().add(hoverCircle);
+            
+            hoverText = new Text(String.format("%.0f m", tp.getElevation()));
+            hoverText.setStyle("-fx-font-weight: bold; -fx-font-size: 14; -fx-fill: black; -fx-stroke: white; -fx-stroke-width: 0.5;");
+            hoverText.setX(p.getX() + 10);
+            hoverText.setY(p.getY() - 10);
+            mapPane.getChildren().add(hoverText);
+        } else {
+            hoverCircle.setCenterX(p.getX());
+            hoverCircle.setCenterY(p.getY());
+            if (!mapPane.getChildren().contains(hoverCircle)) {
+                mapPane.getChildren().add(hoverCircle);
+            }
+            
+            hoverText.setText(String.format("%.0f m", tp.getElevation()));
+            hoverText.setX(p.getX() + 10);
+            hoverText.setY(p.getY() - 10);
+            if (!mapPane.getChildren().contains(hoverText)) {
+                mapPane.getChildren().add(hoverText);
+            }
+        }
     }
 
     // =====================================================
