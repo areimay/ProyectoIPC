@@ -7,6 +7,8 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import upv.ipc.sportlib.SportActivityApp;
+import upv.ipc.sportlib.Activity;
+import java.util.List;
 
 public class ViewCurrentActivityController implements Initializable {
 
@@ -16,7 +18,7 @@ public class ViewCurrentActivityController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         try {
-            var activities = SportActivityApp.getInstance().getUserActivities();
+            List<Activity> activities = SportActivityApp.getInstance().getUserActivities();
             if (activities == null || activities.isEmpty()) {
                 btnHistory.setDisable(true);
             } else {
