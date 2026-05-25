@@ -17,6 +17,14 @@
    <children>
       <VBox fx:id="mainGrid" spacing="15.0" AnchorPane.bottomAnchor="15.0" AnchorPane.leftAnchor="15.0" AnchorPane.rightAnchor="15.0" AnchorPane.topAnchor="15.0">
          <children>
+            <Label text="Map management">
+               <font>
+                  <Font name="System Bold" size="24.0" />
+               </font>
+               <VBox.margin>
+                  <Insets bottom="10.0" />
+               </VBox.margin>
+            </Label>
             <!-- Select File Section -->
             <HBox alignment="CENTER_LEFT" spacing="15.0">
                <children>
