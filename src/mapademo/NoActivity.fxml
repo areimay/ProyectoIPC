@@ -22,7 +22,7 @@
                <children>
                   <Label prefHeight="31.0" text="No Activity Selected">
                      <font>
-                        <Font size="21.0" />
+                        <Font name="System Bold" size="24.0" />
                      </font>
                      <VBox.margin>
                         <Insets left="200.0" />

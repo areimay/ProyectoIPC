@@ -47,6 +47,10 @@ public class ActivityHistoryController implements Initializable {
     private Label lblTotalDistance;
     @FXML
     private Label lblTotalDuration;
+    @FXML
+    private Label lblTotalAscent;
+    @FXML
+    private Label lblTotalDescent;
 
     private ObservableList<Activity> activityList = FXCollections.observableArrayList();
     private DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
@@ -200,30 +204,55 @@ public class ActivityHistoryController implements Initializable {
     }
 
     private void calculateMonthTotals() {
-        LocalDateTime now = LocalDateTime.now();
-        int currentMonth = now.getMonthValue();
-        int currentYear = now.getYear();
+        if (activityList.isEmpty()) {
+            LocalDateTime now = LocalDateTime.now();
+            lblMonthTotals.setText(now.getMonth().name() + " " + now.getYear() + " (0 activities)");
+            lblTotalDistance.setText("0.00 km");
+            lblTotalDuration.setText("0h 00m");
+            if (lblTotalAscent != null) lblTotalAscent.setText("0 m");
+            if (lblTotalDescent != null) lblTotalDescent.setText("0 m");
+            return;
+        }
+
+        Activity latest = activityList.get(0);
+        for (Activity a : activityList) {
+            if (a.getStartTime() != null) {
+                if (latest.getStartTime() == null || a.getStartTime().isAfter(latest.getStartTime())) {
+                    latest = a;
+                }
+            }
+        }
+
+        LocalDateTime targetDate = latest.getStartTime() != null ? latest.getStartTime() : LocalDateTime.now();
+        int targetMonth = targetDate.getMonthValue();
+        int targetYear = targetDate.getYear();
 
         double totalDistance = 0;
         Duration totalDuration = Duration.ZERO;
+        double totalAscent = 0;
+        double totalDescent = 0;
         int count = 0;
 
         for (Activity a : activityList) {
             LocalDateTime start = a.getStartTime();
-            if (start != null && start.getMonthValue() == currentMonth && start.getYear() == currentYear) {
+            if (start != null && start.getMonthValue() == targetMonth && start.getYear() == targetYear) {
                 totalDistance += a.getTotalDistance();
                 if (a.getDuration() != null) {
                     totalDuration = totalDuration.plus(a.getDuration());
                 }
+                totalAscent += a.getElevationGain();
+                totalDescent += a.getElevationLoss();
                 count++;
             }
         }
 
-        lblMonthTotals.setText(now.getMonth().name() + " " + currentYear + " (" + count + " activities)");
+        lblMonthTotals.setText(targetDate.getMonth().name() + " " + targetYear + " (" + count + " activities)");
         lblTotalDistance.setText(String.format("%.2f km", totalDistance / 1000.0));
         
         long hours = totalDuration.toHours();
         long minutes = totalDuration.toMinutesPart();
         lblTotalDuration.setText(String.format("%dh %02dm", hours, minutes));
+        if (lblTotalAscent != null) lblTotalAscent.setText(String.format("%.0f m", totalAscent));
+        if (lblTotalDescent != null) lblTotalDescent.setText(String.format("%.0f m", totalDescent));
     }
 }

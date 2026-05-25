@@ -31,6 +31,14 @@
                <Label text="Duration:" style="-fx-font-weight: bold;" />
                <Label fx:id="lblTotalDuration" text="0h 0m" style="-fx-font-size: 18;" />
             </VBox>
+            <VBox>
+               <Label text="Ascent:" style="-fx-font-weight: bold;" />
+               <Label fx:id="lblTotalAscent" text="0 m" style="-fx-font-size: 18;" />
+            </VBox>
+            <VBox>
+               <Label text="Descent:" style="-fx-font-weight: bold;" />
+               <Label fx:id="lblTotalDescent" text="0 m" style="-fx-font-size: 18;" />
+            </VBox>
          </children>
       </javafx.scene.layout.HBox>
       <TableView fx:id="activitiesTable" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS">

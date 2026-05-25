@@ -10,7 +10,7 @@
     <children>
         <Label text="No Activity Selected">
             <font>
-                <Font size="24.0" />
+                <Font name="System Bold" size="24.0" />
             </font>
         </Label>
         <Label text="Please select a GPX activity from your history.">

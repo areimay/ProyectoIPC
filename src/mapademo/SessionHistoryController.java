@@ -78,25 +78,10 @@ public class SessionHistoryController implements Initializable {
     private TableColumn<Session, String> colAnnotations;
 
     // =====================================================
-    // PAGINATION
-    // =====================================================
-
-    
-
-    
-
-    @FXML
-    private Label pageLabel;
-
-    // =====================================================
     // DATA
     // =====================================================
 
     private List<Session> sessions;
-
-    private static final int PAGE_SIZE = 10;
-
-    private int currentPage = 0;
 
     private final DateTimeFormatter dateFormatter =
             DateTimeFormatter.ofPattern("dd/MM/yyyy");
@@ -218,9 +203,6 @@ public class SessionHistoryController implements Initializable {
                 app.getSessionsByUser(user)
             );
 
-            // Orden descendente
-            Collections.reverse(sessions);
-
         } catch (Exception e) {
 
             e.printStackTrace();
@@ -282,90 +264,11 @@ public class SessionHistoryController implements Initializable {
     // =====================================================
 
     private void updateTable() {
-
         if (sessions == null || sessions.isEmpty()) {
-
-            tableSessions.setItems(
-                    FXCollections.observableArrayList()
-            );
-
-            pageLabel.setText("Page 0 of 0");
-
-            
-
+            tableSessions.setItems(FXCollections.observableArrayList());
             return;
         }
-
-        int fromIndex =
-                currentPage * PAGE_SIZE;
-
-        int toIndex =
-                Math.min(
-                        fromIndex + PAGE_SIZE,
-                        sessions.size()
-                );
-
-        ObservableList<Session> pageData =
-                FXCollections.observableArrayList(
-                        sessions.subList(
-                                fromIndex,
-                                toIndex
-                        )
-                );
-
-        tableSessions.setItems(pageData);
-
-        int totalPages =
-                (int) Math.ceil(
-                        (double) sessions.size()
-                                / PAGE_SIZE
-                );
-
-        pageLabel.setText(
-                "Page "
-                        + (currentPage + 1)
-                        + " of "
-                        + totalPages
-        );
-
-       
-       
-    }
-
-    // =====================================================
-    // PREVIOUS PAGE
-    // =====================================================
-
-    @FXML
-    private void handlePrevious(ActionEvent event) {
-
-        if (currentPage > 0) {
-
-            currentPage--;
-
-            updateTable();
-        }
-    }
-
-    // =====================================================
-    // NEXT PAGE
-    // =====================================================
-
-    @FXML
-    private void handleNext(ActionEvent event) {
-
-        int totalPages =
-                (int) Math.ceil(
-                        (double) sessions.size()
-                                / PAGE_SIZE
-                );
-
-        if (currentPage < totalPages - 1) {
-
-            currentPage++;
-
-            updateTable();
-        }
+        tableSessions.setItems(FXCollections.observableArrayList(sessions));
     }
 
     // =====================================================
