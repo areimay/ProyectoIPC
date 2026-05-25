@@ -5,190 +5,186 @@
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
-<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<ScrollPane fitToHeight="true" fitToWidth="true" stylesheets="@../resources/estilos.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mapademo.RegisterController">
-   <content>
-      <StackPane alignment="CENTER" prefHeight="650.0" prefWidth="700.0">
+<StackPane alignment="CENTER" prefHeight="650.0" prefWidth="700.0" stylesheets="@../resources/estilos.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mapademo.RegisterController">
+   <children>
+      <VBox alignment="CENTER" fillWidth="true" maxWidth="440.0" spacing="12.0">
          <children>
-            <VBox alignment="CENTER" fillWidth="true" maxWidth="440.0" spacing="12.0">
+            <Label text="Register" textAlignment="CENTER">
+               <font>
+                  <Font name="System Bold" size="24.0" />
+               </font>
+               <VBox.margin>
+                  <Insets bottom="10.0" />
+               </VBox.margin>
+            </Label>
+
+            <VBox spacing="4.0" alignment="CENTER_LEFT">
                <children>
-                  <Label text="Register" textAlignment="CENTER">
-                     <font>
-                        <Font name="System Bold" size="24.0" />
-                     </font>
-                     <VBox.margin>
-                        <Insets bottom="10.0" />
-                     </VBox.margin>
-                  </Label>
-
-                  <VBox alignment="CENTER_LEFT" spacing="4.0">
+                  <HBox>
                      <children>
-                        <HBox>
-                           <children>
-                              <Label text="Nickname: ">
-                                 <font>
-                                    <Font size="16.0" />
-                                 </font>
-                              </Label>
-                              <Label text="*" textFill="#ff0202">
-                                 <font>
-                                    <Font size="16.0" />
-                                 </font>
-                              </Label>
-                           </children>
-                        </HBox>
-                        <TextField fx:id="text_user" maxWidth="250.0" prefHeight="35.0" promptText="Choose a nickname" style="-fx-background-color: #e0e0e0; -fx-border-color: black; -fx-background-radius: 0; -fx-border-radius: 0;" />
-                        <Text fx:id="error_nickname" fill="#ff0202" managed="${error_nickname.visible}" strokeType="OUTSIDE" strokeWidth="0.0" text="Between 6 and 15 characters. Only letters, numbers, hyphens and underscores." visible="false" wrappingWidth="380.0" />
+                        <Label text="Nickname ">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+                        <Label text="*" textFill="#ff0202">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
                      </children>
-                  </VBox>
-
-                  <VBox alignment="CENTER_LEFT" spacing="4.0">
-                     <children>
-                        <HBox>
-                           <children>
-                              <Label text="E-mail: ">
-                                 <font>
-                                    <Font size="16.0" />
-                                 </font>
-                              </Label>
-                              <Label text="*" textFill="#ff0202">
-                                 <font>
-                                    <Font size="16.0" />
-                                 </font>
-                              </Label>
-                           </children>
-                        </HBox>
-                        <TextField fx:id="text_user1" maxWidth="1.7976931348623157E308" prefHeight="35.0" promptText="Enter your email address" style="-fx-background-color: #e0e0e0; -fx-border-color: black; -fx-background-radius: 0; -fx-border-radius: 0;" />
-                        <Text fx:id="error_email" fill="#ff0202" managed="${error_email.visible}" strokeType="OUTSIDE" strokeWidth="0.0" text="Invalid format (usuario@dominio)" visible="false" wrappingWidth="380.0" />
-                     </children>
-                  </VBox>
-
-                  <VBox alignment="CENTER_LEFT" spacing="4.0">
-                     <children>
-                        <HBox>
-                           <children>
-                              <Label text="Password:">
-                                 <font>
-                                    <Font size="16.0" />
-                                 </font>
-                              </Label>
-                              <Label text="*" textFill="#ff0202">
-                                 <font>
-                                    <Font size="16.0" />
-                                 </font>
-                              </Label>
-                           </children>
-                        </HBox>
-                        <PasswordField fx:id="text_password" maxWidth="250.0" prefHeight="35.0" prefWidth="199.0" promptText="Choose a password" style="-fx-background-color: #e0e0e0; -fx-border-color: black; -fx-background-radius: 0; -fx-border-radius: 0;" />
-                        <Text fx:id="error_password" fill="#ff0202" managed="${error_password.visible}" strokeType="OUTSIDE" strokeWidth="0.0" text="Between 8-20 characters. At least one uppercase, one lowercase, one number and a symbol." visible="false" wrappingWidth="380.0" />
-                     </children>
-                  </VBox>
-
-                  <VBox alignment="CENTER_LEFT" spacing="4.0">
-                     <children>
-                        <HBox>
-                           <children>
-                              <Label text="Birth date: ">
-                                 <font>
-                                    <Font size="16.0" />
-                                 </font>
-                              </Label>
-                              <Label text="*" textFill="#ff0202">
-                                 <font>
-                                    <Font size="16.0" />
-                                 </font>
-                              </Label>
-                           </children>
-                        </HBox>
-                        <DatePicker fx:id="birthdate_picker" maxWidth="200.0" prefHeight="35.0" promptText="Select your birth date" style="-fx-background-color: #e0e0e0; -fx-border-color: black; -fx-background-radius: 0; -fx-border-radius: 0;" />
-                        <Text fx:id="error_birthdate" fill="#ff0202" managed="${error_birthdate.visible}" strokeType="OUTSIDE" strokeWidth="0.0" text="You must be at least 12 years old." visible="false" wrappingWidth="380.0" />
-                     </children>
-                  </VBox>
-
-                  <HBox alignment="CENTER_LEFT" spacing="15.0">
-                     <children>
-                        <StackPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="74.0" prefWidth="74.0" style="-fx-border-color: black;">
-                           <children>
-                              <ImageView fx:id="avatar_preview" fitHeight="70.0" fitWidth="70.0" onMouseClicked="#onSelectAvatarClicked" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../resources/default_avatar.png" />
-                                 </image>
-                              </ImageView>
-                           </children>
-                        </StackPane>
-                        <VBox alignment="CENTER_LEFT" spacing="5.0">
-                           <children>
-                              <Label text="Avatar">
-                                 <font>
-                                    <Font size="16.0" />
-                                 </font>
-                              </Label>
-                              <Button mnemonicParsing="false" onAction="#onSelectAvatarClicked" style="-fx-border-color: black; -fx-background-color: #e0e0e0; -fx-background-radius: 0; -fx-border-radius: 0;" text="Choose Image ✎">
-                                 <font>
-                                    <Font size="14.0" />
-                                 </font>
-                              </Button>
-                           </children>
-                        </VBox>
-                     </children>
-                     <VBox.margin>
-                        <Insets bottom="5.0" top="5.0" />
-                     </VBox.margin>
                   </HBox>
+                  <TextField fx:id="text_user" maxWidth="250.0" prefHeight="35.0" promptText="Choose a nickname" style="-fx-background-color: #e0e0e0; -fx-border-color: black; -fx-background-radius: 0; -fx-border-radius: 0;" />
+                  <Text fx:id="error_nickname" fill="#ff0202" managed="${error_nickname.visible}" strokeType="OUTSIDE" strokeWidth="0.0" text="Between 6 and 15 characters. Only letters, numbers, hyphens and underscores." visible="false" wrappingWidth="380.0" />
+               </children>
+            </VBox>
 
-                  <Label text="Fields with Asterisk (*) are mandatory." textFill="#ff0202">
-                     <font>
-                        <Font size="12.0" />
-                     </font>
-                     <VBox.margin>
-                        <Insets top="5.0" />
-                     </VBox.margin>
-                  </Label>
-
-                  <VBox alignment="CENTER" spacing="10.0">
-                     <VBox.margin>
-                        <Insets top="10.0" />
-                     </VBox.margin>
+            <VBox spacing="4.0" alignment="CENTER_LEFT">
+               <children>
+                  <HBox>
                      <children>
-                        <Button fx:id="registerButton" mnemonicParsing="false" onAction="#onRegisterClicked" prefHeight="35.0" prefWidth="120.0" style="-fx-background-color: #4e95d9; -fx-background-radius: 0;" text="REGISTER" textFill="#ffffff">
+                        <Label text="E-mail ">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+                        <Label text="*" textFill="#ff0202">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </HBox>
+                  <TextField fx:id="text_user1" maxWidth="1.7976931348623157E308" prefHeight="35.0" promptText="Enter your email address" style="-fx-background-color: #e0e0e0; -fx-border-color: black; -fx-background-radius: 0; -fx-border-radius: 0;" />
+                  <Text fx:id="error_email" fill="#ff0202" managed="${error_email.visible}" strokeType="OUTSIDE" strokeWidth="0.0" text="Invalid format (usuario@dominio)" visible="false" wrappingWidth="380.0" />
+               </children>
+            </VBox>
+
+            <VBox spacing="4.0" alignment="CENTER_LEFT">
+               <children>
+                  <HBox>
+                     <children>
+                        <Label text="Password ">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+                        <Label text="*" textFill="#ff0202">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </HBox>
+                  <PasswordField fx:id="text_password" maxWidth="250.0" prefHeight="35.0" promptText="Choose a strong password" style="-fx-background-color: #e0e0e0; -fx-border-color: black; -fx-background-radius: 0; -fx-border-radius: 0;" />
+                  <Text fx:id="error_password" fill="#ff0202" managed="${error_password.visible}" strokeType="OUTSIDE" strokeWidth="0.0" text="Between 8-20 characters. At least one uppercase, one lowercase, one number and a symbol." visible="false" wrappingWidth="380.0" />
+               </children>
+            </VBox>
+
+            <VBox spacing="4.0" alignment="CENTER_LEFT">
+               <children>
+                  <HBox>
+                     <children>
+                        <Label text="Birth date (DatePicker) ">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+                        <Label text="*" textFill="#ff0202">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </HBox>
+                  <DatePicker fx:id="birthdate_picker" maxWidth="200.0" prefHeight="35.0" promptText="Select your birth date" style="-fx-background-color: #e0e0e0; -fx-border-color: black; -fx-background-radius: 0; -fx-border-radius: 0;" />
+                  <Text fx:id="error_birthdate" fill="#ff0202" managed="${error_birthdate.visible}" strokeType="OUTSIDE" strokeWidth="0.0" text="You must be at least 12 years old." visible="false" wrappingWidth="380.0" />
+               </children>
+            </VBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="15.0">
+               <children>
+                  <StackPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="74.0" prefWidth="74.0" style="-fx-border-color: black;">
+                     <children>
+                        <ImageView fx:id="avatar_preview" fitHeight="70.0" fitWidth="70.0" onMouseClicked="#onSelectAvatarClicked" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../resources/default_avatar.png" />
+                           </image>
+                        </ImageView>
+                     </children>
+                  </StackPane>
+                  <VBox alignment="CENTER_LEFT" spacing="5.0">
+                     <children>
+                        <Label text="Avatar">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </Label>
+                        <Button mnemonicParsing="false" onAction="#onSelectAvatarClicked" style="-fx-border-color: black; -fx-background-color: #e0e0e0; -fx-background-radius: 0; -fx-border-radius: 0;" text="Choose Image ✎">
                            <font>
                               <Font size="14.0" />
                            </font>
                         </Button>
-                        <VBox alignment="CENTER" spacing="5.0">
-                           <VBox.margin>
-                              <Insets top="15.0" />
-                           </VBox.margin>
-                           <children>
-                              <Label text="Already have an account?" textAlignment="CENTER">
-                                 <font>
-                                    <Font size="14.0" />
-                                 </font>
-                              </Label>
-                              <Button mnemonicParsing="false" onAction="#onLoginClicked" prefHeight="35.0" prefWidth="120.0" style="-fx-border-color: black; -fx-background-color: #e0e0e0; -fx-background-radius: 0; -fx-border-radius: 0;" text="Log in">
-                                 <font>
-                                    <Font size="14.0" />
-                                 </font>
-                              </Button>
-                           </children>
-                        </VBox>
                      </children>
                   </VBox>
                </children>
-               <StackPane.margin>
-                  <Insets bottom="20.0" top="20.0" />
-               </StackPane.margin>
+               <VBox.margin>
+                  <Insets bottom="5.0" top="5.0" />
+               </VBox.margin>
+            </HBox>
+
+            <Label text="Fields with Asterisk (*) are mandatory." textFill="#ff0202">
+               <font>
+                  <Font size="12.0" />
+               </font>
+               <VBox.margin>
+                  <Insets top="5.0" />
+               </VBox.margin>
+            </Label>
+
+            <VBox alignment="CENTER" spacing="10.0">
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+               <children>
+                  <Button fx:id="registerButton" mnemonicParsing="false" onAction="#onRegisterClicked" prefHeight="35.0" prefWidth="120.0" style="-fx-background-color: #4e95d9; -fx-background-radius: 0;" text="REGISTER" textFill="#ffffff">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Button>
+                  <VBox alignment="CENTER" spacing="5.0">
+                     <VBox.margin>
+                        <Insets top="15.0" />
+                     </VBox.margin>
+                     <children>
+                        <Label text="Already have an account?" textAlignment="CENTER">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                        <Button mnemonicParsing="false" onAction="#onLoginClicked" prefHeight="35.0" prefWidth="120.0" style="-fx-border-color: black; -fx-background-color: #e0e0e0; -fx-background-radius: 0; -fx-border-radius: 0;" text="Log in">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Button>
+                     </children>
+                  </VBox>
+               </children>
             </VBox>
          </children>
-      </StackPane>
-   </content>
-</ScrollPane>
+         <StackPane.margin>
+            <Insets bottom="20.0" top="20.0" />
+         </StackPane.margin>
+      </VBox>
+   </children>
+</StackPane>
